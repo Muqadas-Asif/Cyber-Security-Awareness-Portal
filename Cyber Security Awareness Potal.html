@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Assessment Portal</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20width%3D%2264%22%20height%3D%2264%22%20role%3D%22img%22%20aria-label%3D%22Cyber%20Assessment%20Portal%20logo%22%3E%20%20%3Cdefs%3E%20%20%20%20%3ClinearGradient%20id%3D%22cap-shield%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%2322D3EE%22/%3E%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230E7490%22/%3E%20%20%20%20%3C/linearGradient%3E%20%20%3C/defs%3E%20%20%3Cpath%20d%3D%22M32%204%20L56%2013%20V31%20C56%2045%2045%2055.5%2032%2060%20C19%2055.5%208%2045%208%2031%20V13%20Z%22%20fill%3D%22url%28%23cap-shield%29%22/%3E%20%20%3Cpath%20d%3D%22M32%2010%20L50.5%2017%20V31%20C50.5%2042%2042%2050.6%2032%2054.4%20C22%2050.6%2013.5%2042%2013.5%2031%20V17%20Z%22%20fill%3D%22%230A1524%22/%3E%20%20%3Cg%20stroke%3D%22%2322D3EE%22%20stroke-width%3D%221.5%22%20fill%3D%22none%22%20opacity%3D%220.42%22%20stroke-linecap%3D%22round%22%3E%20%20%20%20%3Cpath%20d%3D%22M13.6%2023%20H18.5%20L21%2025.5%22/%3E%20%20%20%20%3Cpath%20d%3D%22M13.9%2038%20H18%22/%3E%20%20%20%20%3Cpath%20d%3D%22M50.4%2023%20H45.5%20L43%2025.5%22/%3E%20%20%20%20%3Cpath%20d%3D%22M50.1%2038%20H46%22/%3E%20%20%20%20%3Cpath%20d%3D%22M32%2010.5%20V14.5%22/%3E%20%20%3C/g%3E%20%20%3Cg%20fill%3D%22%2322D3EE%22%20opacity%3D%220.6%22%3E%20%20%20%20%3Ccircle%20cx%3D%2221%22%20cy%3D%2225.5%22%20r%3D%221.7%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2225.5%22%20r%3D%221.7%22/%3E%20%20%20%20%3Ccircle%20cx%3D%2218%22%20cy%3D%2238%22%20r%3D%221.5%22/%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2238%22%20r%3D%221.5%22/%3E%20%20%3C/g%3E%20%20%3Cpath%20d%3D%22M24%2033%20L29.8%2039%20L41%2027%22%20fill%3D%22none%22%20stroke%3D%22%2367E8F9%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Midnight blue base with a cyan accent ramp. Variable names are kept
+       (--teal etc.) so every existing rule picks up the new palette without
+       needing to be rewritten one by one. */
+    --ink:#080F1D; --ink-panel:#101B30; --ink-panel-2:#17253F;
+    --paper:#F2F7FB; --paper-dim:#DCE7F0;
+    --teal:#06B6D4; --teal-dark:#0E7490; --teal-light:#4DD8EE;
+    --ochre:#F2A93B; --safe:#2FBF8F; --danger:#F0556B;
+    --slate:#8CA3C0; --slate-dark:#465B7A;
+    --font-display:'Space Mono', monospace; --font-body:'Inter', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--ink);background-image:radial-gradient(1100px 620px at 50% -8%, rgba(6,182,212,0.10), transparent 62%);background-attachment:fixed;color:var(--paper);font-family:var(--font-body);}
+  ::selection{background:var(--teal-light);color:var(--ink);}
+  a{color:var(--teal-light);}
+  button{font-family:var(--font-body);cursor:pointer;}
+  button:focus-visible, .option:focus-visible, input:focus-visible{outline:3px solid var(--teal-light); outline-offset:2px;}
+  input{font-family:var(--font-body);}
+  .app{max-width:1180px;margin:0 auto;padding:0 20px 80px;}
+  /* Quiz and results read better in a narrow measure, so they keep the old width. */
+  .quiz-wrap, .results-wrap{max-width:900px; margin-left:auto; margin-right:auto;}
+  .hidden{display:none !important;}
+
+  .navbar{display:flex; align-items:center; justify-content:space-between; padding:22px 0; border-bottom:1px solid #1E3252; margin-bottom:8px;}
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{width:32px; height:32px; flex:0 0 auto; filter:drop-shadow(0 2px 8px rgba(6,182,212,0.35));}
+  .brand-name{font-family:var(--font-display); font-weight:700; font-size:15px; letter-spacing:0.01em;}
+  .brand-name span{color:var(--teal-light); font-weight:400;}
+  .nav-user{display:flex; align-items:center; gap:14px; font-size:13px; color:var(--slate);}
+  .nav-user .who{color:var(--paper); font-weight:600;}
+  .role-badge{font-family:var(--font-display); font-size:10px; text-transform:uppercase; background:var(--teal); color:#04121C; padding:3px 8px; border-radius:20px; font-weight:700;}
+  .logout-btn{background:transparent; border:1px solid #1E3252; color:var(--slate); border-radius:4px; padding:8px 14px; font-size:12px; font-family:var(--font-display); text-transform:uppercase;}
+  .logout-btn:hover{border-color:var(--danger); color:var(--danger);}
+  .eyebrow{font-family:var(--font-display); letter-spacing:0.16em; text-transform:uppercase; font-size:11px; color:var(--teal-light);}
+
+  .auth-shell{display:flex; justify-content:center; padding:40px 0 20px;}
+  .auth-card{width:100%; max-width:420px; background:var(--ink-panel); border:1px solid #1E3252; border-radius:8px; padding:38px 32px; position:relative; overflow:hidden;}
+  .auth-card::before{content:""; position:absolute; top:-40px; right:-40px; width:140px; height:140px; background:radial-gradient(circle, rgba(6,182,212,0.30), transparent 70%);}
+  .auth-logo{width:52px; height:52px; display:block; margin-bottom:16px; filter:drop-shadow(0 3px 12px rgba(6,182,212,0.4));}
+  .auth-title{font-family:var(--font-display); font-size:22px; font-weight:700; margin:14px 0 6px;}
+  .auth-sub{font-size:14px; color:var(--slate); margin-bottom:26px; line-height:1.5;}
+  .tabs{display:flex; gap:6px; background:var(--ink); border-radius:6px; padding:4px; margin-bottom:24px;}
+  .tab{flex:1; text-align:center; padding:9px 0; border:none; background:transparent; color:var(--slate); font-family:var(--font-display); font-size:11px; letter-spacing:0.03em; text-transform:uppercase; border-radius:4px;}
+  .tab.active{background:var(--teal); color:#04121C; font-weight:700;}
+  .field{margin-bottom:16px;}
+  .field label{display:block; font-size:12px; color:var(--slate); margin-bottom:6px; font-family:var(--font-display); letter-spacing:0.03em;}
+  .field input{width:100%; background:var(--ink); border:1px solid #1E3252; color:var(--paper); border-radius:5px; padding:12px 14px; font-size:14px;}
+  .field input::placeholder{color:#5C748F;}
+  .field input:focus{border-color:var(--teal-light);}
+  .form-error{background:rgba(240,85,107,0.12); border:1px solid rgba(240,85,107,0.42); color:#FFB3BE; font-size:13px; padding:10px 12px; border-radius:5px; margin-bottom:16px; display:none;}
+  .form-error.show{display:block;}
+  .btn-primary{width:100%; background:var(--teal); color:#04121C; border:none; border-radius:5px; padding:14px 20px; font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:0.05em; text-transform:uppercase; margin-top:6px; box-shadow:0 3px 0 var(--teal-dark);}
+  .btn-primary:hover{transform:translateY(-1px);}
+  .btn-primary:active{transform:translateY(2px); box-shadow:0 1px 0 var(--teal-dark);}
+  .btn-primary:disabled{opacity:0.6; cursor:not-allowed;}
+  .auth-note{font-size:11px; color:var(--slate); margin-top:18px; line-height:1.5; text-align:center;}
+
+  .dash-hero{background:var(--ink-panel); border:1px solid #1E3252; border-radius:8px; padding:36px 32px; margin:24px 0 26px;}
+  h1.title{font-family:var(--font-display); font-size:clamp(24px,4vw,32px); margin:8px 0 10px; line-height:1.25;}
+  .title em{font-style:normal; color:var(--teal-light);}
+  .lede{font-size:15px; line-height:1.6; color:#BFD2E6; max-width:60ch; margin-bottom:22px;}
+  .btn-cta{background:var(--teal); color:#04121C; border:none; border-radius:5px; padding:15px 30px; font-family:var(--font-display); font-weight:700; font-size:14px; letter-spacing:0.05em; text-transform:uppercase; box-shadow:0 3px 0 var(--teal-dark), 0 6px 22px rgba(6,182,212,0.28);}
+  .btn-cta:hover{transform:translateY(-1px); box-shadow:0 4px 0 var(--teal-dark), 0 8px 26px rgba(6,182,212,0.4);}
+  .btn-outline{background:transparent; border:1px solid var(--slate); color:var(--paper); border-radius:5px; padding:14px 26px; font-family:var(--font-display); font-weight:700; font-size:13px; letter-spacing:0.05em; text-transform:uppercase;}
+  .btn-outline:hover{border-color:var(--teal-light); color:var(--teal-light);}
+
+  .stat-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:14px; margin-bottom:26px;}
+  .stat-card{background:var(--ink-panel); border:1px solid #1E3252; border-radius:6px; padding:18px;}
+  .stat-card .num{font-family:var(--font-display); color:var(--teal-light); font-size:26px; font-weight:700;}
+  .stat-card .label{font-size:12px; color:var(--slate); margin-top:4px;}
+
+  .panel-block{background:var(--ink-panel); border:1px solid #1E3252; border-radius:8px; padding:26px 28px; margin-bottom:20px;}
+  .panel-block h3{font-family:var(--font-display); font-size:14px; text-transform:uppercase; letter-spacing:0.05em; margin:0 0 16px; color:var(--slate);}
+  .history-row{display:grid; grid-template-columns:1fr 90px 90px; gap:10px; align-items:center; padding:12px 0; border-bottom:1px solid #1A2C49; font-size:13px;}
+  .history-row:last-child{border-bottom:none;}
+  .history-row .h-date{color:#BFD2E6;}
+  .history-row .h-pct{font-family:var(--font-display); font-weight:700; text-align:right;}
+  .history-row .h-tier{text-align:right; font-size:11px; text-transform:uppercase; font-family:var(--font-display);}
+  .empty-state{color:var(--slate); font-size:13px; text-align:center; padding:20px 0;}
+
+  .admin-row{display:grid; grid-template-columns:1.4fr 1fr 70px 70px 70px 110px; gap:10px; align-items:center; padding:13px 0; border-bottom:1px solid #1A2C49; font-size:13px; cursor:pointer;}
+  .admin-row:hover{background:rgba(77,216,238,0.06);}
+  .admin-row.header{cursor:default; color:var(--slate); font-family:var(--font-display); font-size:10px; text-transform:uppercase; letter-spacing:0.04em;}
+  .admin-row.header:hover{background:transparent;}
+  .admin-row:last-child{border-bottom:none;}
+  .admin-detail{background:var(--ink); border-radius:6px; padding:16px 18px; margin:4px 0 14px; display:none;}
+  .admin-detail.show{display:block;}
+  .admin-detail .ad-row{display:flex; justify-content:space-between; font-size:12px; padding:6px 0; border-bottom:1px solid #1A2C49; color:#BFD2E6;}
+  .admin-detail .ad-row:last-child{border-bottom:none;}
+  .btn-small{background:var(--teal); color:#04121C; border:none; border-radius:5px; padding:10px 18px; font-family:var(--font-display); font-weight:700; font-size:12px; letter-spacing:0.04em; text-transform:uppercase;}
+
+  .quiz-wrap{display:none;}
+  .progress-bar{background:#1A2C49; height:6px; border-radius:3px; overflow:hidden; margin:24px 0 8px;}
+  .progress-fill{background:var(--teal); height:100%; width:0%; transition:width .3s ease;}
+  .progress-label{display:flex; justify-content:space-between; font-family:var(--font-display); font-size:11px; color:var(--slate); margin-bottom:22px;}
+  .q-card{background:var(--paper); color:var(--ink); border-radius:8px; padding:34px 30px; box-shadow:0 14px 34px rgba(0,0,0,0.5);}
+  .q-cat{font-family:var(--font-display); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; color:var(--teal-dark); margin-bottom:10px;}
+  .q-text{font-size:20px; font-weight:700; line-height:1.4; margin-bottom:24px;}
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .option{text-align:left; background:var(--paper-dim); border:2px solid transparent; border-radius:5px; padding:14px 16px; font-size:15px; color:var(--ink); line-height:1.4; display:flex; gap:12px; align-items:flex-start; transition:border-color .15s ease, background .15s ease;}
+  .option:hover{border-color:var(--slate-dark);}
+  .option .letter{font-family:var(--font-display); font-weight:700; color:var(--slate-dark); flex:0 0 auto;}
+  .option.selected{background:#CFE9F2; border-color:var(--teal-dark);}
+  .option.disabled{pointer-events:none;}
+  .next-btn{margin-top:22px; display:none;}
+  .next-btn.show{display:inline-block;}
+  .btn-dark{background:var(--ink); color:var(--paper); border:none; border-radius:5px; padding:12px 24px; font-family:var(--font-display); font-size:13px; letter-spacing:0.05em; text-transform:uppercase;}
+  .btn-dark:disabled{opacity:0.4; cursor:not-allowed;}
+
+  .results-wrap{display:none;}
+  .stamp-zone{position:relative; text-align:center; padding:44px 20px 24px;}
+  .stamp{display:inline-block; font-family:var(--font-display); font-weight:700; font-size:clamp(24px,5.5vw,38px); letter-spacing:0.05em; padding:14px 30px; border:5px solid currentColor; border-radius:8px; transform:rotate(-4deg) scale(1); text-transform:uppercase; filter:url(#roughen); animation:stampin .35s ease-out;}
+  @keyframes stampin{0%{transform:rotate(-4deg) scale(2.2); opacity:0;} 60%{opacity:1;} 100%{transform:rotate(-4deg) scale(1); opacity:1;}}
+  .stamp.tier-high{color:var(--safe);} .stamp.tier-mid{color:var(--ochre);} .stamp.tier-low{color:var(--danger);}
+  .score-summary{text-align:center; margin-top:6px;}
+  .score-big{font-family:var(--font-display); font-size:52px; font-weight:700; color:var(--paper);}
+  .score-sub{color:var(--slate); font-size:14px; margin-top:4px;}
+  .cat-breakdown{margin-top:36px;}
+  .cat-row{display:grid; grid-template-columns:170px 1fr 46px; align-items:center; gap:14px; margin-bottom:14px;}
+  .cat-name{font-size:13px; color:#BFD2E6;}
+  .cat-track{background:#1A2C49; border-radius:20px; height:10px; overflow:hidden;}
+  .cat-fill{height:100%; border-radius:20px;}
+  .cat-pct{font-family:var(--font-display); font-size:12px; color:var(--slate); text-align:right;}
+
+  .review-block{margin-top:40px;}
+  .review-block > h3{font-family:var(--font-display); font-size:14px; letter-spacing:0.05em; color:var(--slate); text-transform:uppercase; margin-bottom:18px;}
+  .review-item{background:var(--ink-panel); border:1px solid #1E3252; border-radius:8px; padding:20px 22px; margin-bottom:12px;}
+  .review-item .ri-head{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;}
+  .ri-num{font-family:var(--font-display); font-size:11px; color:var(--slate);}
+  .ri-verdict{font-family:var(--font-display); font-size:11px; text-transform:uppercase; letter-spacing:0.04em; font-weight:700; padding:3px 10px; border-radius:20px; flex:0 0 auto;}
+  .ri-verdict.correct{background:rgba(47,191,143,0.18); color:var(--safe);}
+  .ri-verdict.wrong{background:rgba(240,85,107,0.18); color:#FFB3BE;}
+  .ri-q{font-size:15px; font-weight:600; color:var(--paper); margin-bottom:12px; line-height:1.4;}
+  .ri-opt{font-size:13px; padding:8px 12px; border-radius:5px; margin-bottom:6px; color:#BFD2E6; border:1px solid #1A2C49;}
+  .ri-opt.is-correct{border-color:var(--safe); color:#A9EBD3;}
+  .ri-opt.is-chosen-wrong{border-color:var(--danger); color:#FFB3BE;}
+  .ri-tag{font-family:var(--font-display); font-size:10px; margin-left:8px; opacity:0.85;}
+  .ri-explain{font-size:13px; color:var(--slate); margin-top:10px; line-height:1.5;}
+
+  .msg-card{background:var(--ink-panel); border:1px solid #1E3252; border-radius:8px; padding:28px 26px; margin-top:36px;}
+  .msg-card h3{font-family:var(--font-display); font-size:16px; margin:0 0 14px; text-transform:uppercase; letter-spacing:0.04em;}
+  .msg-card p{line-height:1.65; color:#BFD2E6; font-size:15px;}
+  .strategy-list{list-style:none; padding:0; margin:16px 0 0;}
+  .strategy-list li{padding:10px 0 10px 26px; border-bottom:1px solid #1A2C49; font-size:14px; color:#BFD2E6; position:relative;}
+  .strategy-list li:last-child{border-bottom:none;}
+  .strategy-list li::before{content:"→"; position:absolute; left:0; color:var(--teal-light); font-weight:700;}
+  .resource-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:16px;}
+  .resource-card{background:rgba(242,247,251,0.045); border:1px solid #1E3252; border-radius:6px; padding:14px 16px; text-decoration:none; display:block;}
+  .resource-card:hover{border-color:var(--teal-light); background:rgba(6,182,212,0.07);}
+  .resource-card{position:relative; transition:border-color .15s ease, background .15s ease;}
+  /* The channel matched to the student's weakest category gets a cyan edge. */
+  .resource-card.is-focus{border-color:var(--teal); background:rgba(6,182,212,0.08);}
+  .r-flag{margin-top:9px; display:inline-block; font-family:var(--font-display); font-size:9px; letter-spacing:0.06em; text-transform:uppercase; color:#04121C; background:var(--teal); padding:3px 8px; border-radius:20px; font-weight:700;}
+  .panel-lede{font-size:13px; color:var(--slate); line-height:1.55; margin:-6px 0 16px; max-width:62ch;}
+  .resource-card .r-name{font-family:var(--font-display); font-size:13px; color:var(--paper); font-weight:700;}
+  .resource-card .r-desc{font-size:12px; color:var(--slate); margin-top:6px; line-height:1.4;}
+
+  .action-row{display:flex; gap:12px; justify-content:center; margin-top:40px; flex-wrap:wrap;}
+  .action-row button{background:transparent; border:1px solid var(--slate); color:var(--paper); border-radius:5px; padding:12px 24px; font-family:var(--font-display); font-size:12px; letter-spacing:0.05em; text-transform:uppercase;}
+  .action-row button.primary{background:var(--teal); border-color:var(--teal); color:#04121C; font-weight:700;}
+  .action-row button:hover{border-color:var(--teal-light); color:var(--teal-light);}
+  .action-row button.primary:hover{color:#04121C;}
+
+  .footer-note{text-align:center; color:var(--slate); font-size:11px; margin-top:50px; line-height:1.6;}
+  .loading-text{color:var(--slate); font-size:13px; text-align:center; padding:30px 0; font-family:var(--font-display);}
+
+  .trend-svg{width:100%; height:auto; display:block; overflow:visible;}
+
+  /* ===== Hero action row ===== */
+  .hero-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .hero-actions .btn-outline{padding:13px 20px; font-size:12px;}
+
+  /* ===== Phishing inbox simulation ===== */
+  .sim-bar{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:20px;}
+  .sim-score{font-family:var(--font-display); font-size:12px; color:var(--teal-light); letter-spacing:.03em;}
+  .sim-small{padding:9px 16px !important; font-size:11px !important;}
+  .mail{background:var(--ink-panel); border:1px solid #1E3252; border-left:3px solid #24395E; border-radius:8px; padding:20px 22px; margin-bottom:14px; transition:border-color .2s ease;}
+  .mail.answered-ok{border-left-color:var(--safe);}
+  .mail.answered-no{border-left-color:var(--danger);}
+  .mail-head{display:flex; justify-content:space-between; gap:14px; align-items:flex-start; padding-bottom:12px; border-bottom:1px solid #1A2C49;}
+  .mail-from{font-size:14px; font-weight:600; color:var(--paper);}
+  /* Monospaced so a swapped character in the domain is visible at a glance. */
+  .mail-addr{font-family:var(--font-display); font-size:11.5px; color:var(--slate); font-weight:400;}
+  .mail-subj{font-size:13px; color:#BFD2E6; margin-top:5px;}
+  .mail-time{font-family:var(--font-display); font-size:11px; color:var(--slate); flex:0 0 auto;}
+  .mail-body{font-size:13.5px; line-height:1.65; color:#BFD2E6; padding:14px 0;}
+  .mail-body a{color:var(--teal-light); text-decoration:underline;}
+  .mail-actions{display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding-top:4px;}
+  .sim-btn{background:transparent; border:1px solid #24395E; color:var(--paper); border-radius:5px; padding:9px 16px; font-family:var(--font-display); font-size:11px; letter-spacing:.04em; text-transform:uppercase;}
+  .sim-btn:hover{border-color:var(--safe); color:var(--safe);}
+  .sim-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+  .sim-result{font-family:var(--font-display); font-size:12px; font-weight:700;}
+  .sim-result.ok{color:var(--safe);} .sim-result.no{color:var(--danger);}
+  .sim-truth{font-size:12px; color:var(--slate);}
+  .mail-reveal{margin-top:14px; padding-top:14px; border-top:1px solid #1A2C49;}
+  .rev-title{font-family:var(--font-display); font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--slate); margin-bottom:10px;}
+  .rev-flag{font-size:12.5px; line-height:1.55; padding:7px 0 7px 20px; position:relative; color:#BFD2E6;}
+  .rev-flag::before{position:absolute; left:0; font-weight:700;}
+  .rev-flag.bad::before{content:"\25B8"; color:var(--danger);}
+  .rev-flag.good::before{content:"\25B8"; color:var(--safe);}
+  .rev-verdict{font-size:12.5px; line-height:1.6; color:var(--slate); margin-top:11px; padding-top:11px; border-top:1px dashed #1E3252; font-style:italic;}
+
+  /* ===== Glossary ===== */
+  .gloss-search{width:100%; max-width:420px; background:var(--ink); border:1px solid #1E3252; color:var(--paper); border-radius:5px; padding:12px 14px; font-size:14px; font-family:var(--font-body);}
+  .gloss-search::placeholder{color:#5C748F;}
+  .gloss-search:focus{border-color:var(--teal-light);}
+  .gloss-item{padding:14px 0; border-bottom:1px solid #1A2C49;}
+  .gloss-item:last-child{border-bottom:none;}
+  .gloss-term{font-family:var(--font-display); font-size:13px; font-weight:700; color:var(--teal-light);}
+  .gloss-def{font-size:13px; color:#BFD2E6; line-height:1.6; margin-top:5px;}
+  .gloss-cat{font-family:var(--font-display); font-size:9px; text-transform:uppercase; letter-spacing:.05em; color:var(--slate); margin-left:9px;}
+
+  /* ===== Password strength meter ===== */
+  .pw-meter{height:5px; background:#1A2C49; border-radius:3px; margin-top:8px; overflow:hidden;}
+  .pw-fill{height:100%; width:0%; border-radius:3px; transition:width .25s ease, background .25s ease;}
+  .pw-note{font-size:11px; margin-top:6px; color:var(--slate); line-height:1.4; min-height:15px;}
+
+  /* ===== Admin per-student actions ===== */
+  .admin-actions{display:flex; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid #1A2C49;}
+  .mini-btn{background:transparent; border:1px solid #24395E; color:var(--slate); border-radius:4px; padding:6px 12px; font-family:var(--font-display); font-size:10px; letter-spacing:.04em; text-transform:uppercase;}
+  .mini-btn:hover{border-color:var(--teal); color:var(--teal-light);}
+  .mini-btn.danger:hover{border-color:var(--danger); color:var(--danger);}
+  .mode-tag{font-family:var(--font-display); font-size:9px; text-transform:uppercase; letter-spacing:.05em; padding:2px 7px; border-radius:20px; margin-left:8px; background:rgba(140,163,192,0.15); color:var(--slate);}
+  .mode-tag.practice{background:rgba(242,169,59,0.15); color:var(--ochre);}
+
+  /* ===== Achievement badges ===== */
+  .badge-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(96px,1fr)); gap:10px;}
+  .badge{background:rgba(242,247,251,0.03); border:1px solid #1E3252; border-radius:8px; padding:14px 8px; text-align:center; opacity:0.4; transition:all .2s ease;}
+  /* Locked badges stay visible but dimmed, so students can see what to aim for. */
+  .badge.earned{opacity:1; border-color:var(--teal); background:rgba(6,182,212,0.08);}
+  .badge-icon{font-size:20px; line-height:1; color:var(--slate); margin-bottom:7px;}
+  .badge.earned .badge-icon{color:var(--teal-light);}
+  .badge-name{font-family:var(--font-display); font-size:10.5px; font-weight:700; color:var(--paper); line-height:1.3;}
+  .badge-desc{font-size:9.5px; color:var(--slate); margin-top:4px; line-height:1.35;}
+
+  /* ===== Question timer ===== */
+  .timer-wrap{display:flex; justify-content:center;}
+  .timer-ring{width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:conic-gradient(var(--safe) 360deg, #1A2C49 0deg); transition:background .35s linear;}
+  .timer-text{width:32px; height:32px; border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:11px; font-weight:700; color:var(--safe);}
+  .timer-text.is-urgent{animation:pulse .9s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scale(1);} 50%{transform:scale(1.12);}}
+  .progress-label{align-items:center;}
+
+  /* ===== Practice-this-area button ===== */
+  .prog-practice{grid-column:1 / -1; justify-self:start; margin-top:8px; background:transparent; border:1px solid #24395E; color:var(--slate); border-radius:20px; padding:5px 12px; font-family:var(--font-display); font-size:10px; letter-spacing:0.04em; text-transform:uppercase; transition:all .15s ease;}
+  .prog-practice:hover{border-color:var(--teal); color:var(--teal-light); background:rgba(6,182,212,0.08);}
+
+  /* ===== Dashboard two-column layout ===== */
+  .dash-layout{display:grid; grid-template-columns:minmax(0,1fr) 372px; gap:20px; align-items:start;}
+  .dash-main{min-width:0;}
+  .dash-side{min-width:0;}
+  /* Sticky so the side panel stays in view while the main column scrolls. */
+  .side-panel{background:var(--ink-panel); border:1px solid #1E3252; border-radius:8px; padding:8px 8px 4px; position:sticky; top:18px;}
+  .side-tabs{display:flex; gap:6px; background:var(--ink); border-radius:6px; padding:4px; margin-bottom:6px;}
+  .side-tab{flex:1; padding:9px 4px; border:none; background:transparent; color:var(--slate); font-family:var(--font-display); font-size:10.5px; letter-spacing:0.03em; text-transform:uppercase; border-radius:4px;}
+  .side-tab:hover{color:var(--teal-light);}
+  .side-tab.active{background:var(--teal); color:#04121C; font-weight:700;}
+  .side-pane{padding:14px 14px 16px; max-height:calc(100vh - 150px); overflow-y:auto;}
+  /* Slim scrollbar so the panel does not look heavy when content overflows. */
+  .side-pane::-webkit-scrollbar{width:8px;}
+  .side-pane::-webkit-scrollbar-thumb{background:#24395E; border-radius:8px;}
+  .side-pane::-webkit-scrollbar-track{background:transparent;}
+  .side-pane{scrollbar-width:thin; scrollbar-color:#24395E transparent;}
+  /* Inside a narrow panel the resource cards stack rather than sit in a grid. */
+  .side-pane .resource-grid{grid-template-columns:1fr; gap:10px; margin-top:0;}
+  .side-pane .panel-lede{margin:0 0 14px;}
+
+  /* Progress-by-area rows in the main column */
+  .prog-row{display:grid; grid-template-columns:1fr 46px; gap:6px 12px; margin-bottom:15px;}
+  .prog-name{font-size:13px; color:#BFD2E6;}
+  .prog-pct{font-family:var(--font-display); font-size:12px; color:var(--slate); text-align:right;}
+  .prog-track{grid-column:1 / -1; background:#1A2C49; border-radius:20px; height:9px; overflow:hidden;}
+  .prog-fill{height:100%; border-radius:20px; transition:width .4s ease;}
+
+  @media (max-width:980px){
+    /* Single column: the side panel drops below and stops being sticky. */
+    .dash-layout{grid-template-columns:1fr;}
+    .side-panel{position:static;}
+    .side-pane{max-height:none; overflow:visible;}
+    .side-pane .resource-grid{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+  }
+
+  @media (max-width:640px){
+    .admin-row{grid-template-columns:1fr 70px; grid-template-areas:"name attempts"; font-size:12px;}
+    .admin-row.header{display:none;}
+    .admin-row > span:nth-child(2){grid-area:attempts; text-align:right;}
+    .admin-row > span:nth-child(3), .admin-row > span:nth-child(4), .admin-row > span:nth-child(5), .admin-row > span:nth-child(6){display:none;}
+  }
+  @media (max-width:520px){
+    .cat-row{grid-template-columns:110px 1fr 40px; gap:8px;}
+    .dash-hero, .auth-card, .panel-block{padding:26px 20px;}
+    .q-card{padding:24px 18px;}
+    .history-row{grid-template-columns:1fr 70px 70px;}
+  }
+
+  /* ===== Print: results only, ink-friendly ===== */
+  @media print{
+    body{background:#fff !important; color:#111 !important; background-image:none !important;}
+    .navbar, .action-row, .dash-hero, #dashboardScreen, #adminScreen,
+    #simScreen, #glossaryScreen, #authScreen, .quiz-wrap, .footer-note{display:none !important;}
+    .app{max-width:100%; padding:0;}
+    .results-wrap{display:block !important; max-width:100%;}
+    .stamp{filter:none !important; animation:none !important; transform:none !important; border-width:3px;}
+    .score-big, .ri-q, .cat-name, .msg-card p, .strategy-list li{color:#111 !important;}
+    .review-item, .msg-card, .resource-card{background:#fff !important; border:1px solid #999 !important; break-inside:avoid;}
+    .ri-opt{border-color:#bbb !important; color:#222 !important;}
+    .ri-explain, .score-sub, .cat-pct{color:#444 !important;}
+    .cat-track{background:#e6e6e6 !important;}
+    a{color:#111 !important;}
+    /* Show the destination of each resource link, since a printout cannot click. */
+    .resource-card::after{content:" (" attr(href) ")"; font-size:9px; color:#666; word-break:break-all;}
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <filter id="roughen">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4"/>
+  </filter>
+</svg>
+
+<div class="app">
+
+  <div class="navbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="Cyber Assessment Portal logo">
+        <defs>
+          <linearGradient id="capShield" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22D3EE"/>
+            <stop offset="100%" stop-color="#0E7490"/>
+          </linearGradient>
+        </defs>
+        <path d="M32 4 L56 13 V31 C56 45 45 55.5 32 60 C19 55.5 8 45 8 31 V13 Z" fill="url(#capShield)"/>
+        <path d="M32 10 L50.5 17 V31 C50.5 42 42 50.6 32 54.4 C22 50.6 13.5 42 13.5 31 V17 Z" fill="#0A1524"/>
+        <g stroke="#22D3EE" stroke-width="1.5" fill="none" opacity="0.42" stroke-linecap="round">
+          <path d="M13.6 23 H18.5 L21 25.5"/><path d="M13.9 38 H18"/>
+          <path d="M50.4 23 H45.5 L43 25.5"/><path d="M50.1 38 H46"/>
+          <path d="M32 10.5 V14.5"/>
+        </g>
+        <g fill="#22D3EE" opacity="0.6">
+          <circle cx="21" cy="25.5" r="1.7"/><circle cx="43" cy="25.5" r="1.7"/>
+          <circle cx="18" cy="38" r="1.5"/><circle cx="46" cy="38" r="1.5"/>
+        </g>
+        <path d="M24 33 L29.8 39 L41 27" fill="none" stroke="#67E8F9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-name">Cyber Assessment <span>Portal</span></div>
+    </div>
+    <div class="nav-user hidden" id="navUser">
+      <span>Signed in as <span class="who" id="navWho"></span></span>
+      <span class="role-badge hidden" id="roleBadge">Admin</span>
+      <button class="logout-btn" id="logoutBtn">Log out</button>
+    </div>
+  </div>
+
+  <!-- ================= AUTH ================= -->
+  <div id="authScreen">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <svg class="auth-logo" viewBox="0 0 64 64" role="img" aria-label="Cyber Assessment Portal logo">
+          <defs>
+            <linearGradient id="capShieldLg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#22D3EE"/>
+              <stop offset="100%" stop-color="#0E7490"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 4 L56 13 V31 C56 45 45 55.5 32 60 C19 55.5 8 45 8 31 V13 Z" fill="url(#capShieldLg)"/>
+          <path d="M32 10 L50.5 17 V31 C50.5 42 42 50.6 32 54.4 C22 50.6 13.5 42 13.5 31 V17 Z" fill="#0A1524"/>
+          <g stroke="#22D3EE" stroke-width="1.5" fill="none" opacity="0.42" stroke-linecap="round">
+            <path d="M13.6 23 H18.5 L21 25.5"/><path d="M13.9 38 H18"/>
+            <path d="M50.4 23 H45.5 L43 25.5"/><path d="M50.1 38 H46"/>
+            <path d="M32 10.5 V14.5"/>
+          </g>
+          <g fill="#22D3EE" opacity="0.6">
+            <circle cx="21" cy="25.5" r="1.7"/><circle cx="43" cy="25.5" r="1.7"/>
+            <circle cx="18" cy="38" r="1.5"/><circle cx="46" cy="38" r="1.5"/>
+          </g>
+          <path d="M24 33 L29.8 39 L41 27" fill="none" stroke="#67E8F9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="eyebrow">Cyber Awareness Assessment</div>
+        <div class="auth-title">Access your portal</div>
+        <div class="auth-sub">Students: log in or create an account to take assessments. Teachers: use the Admin tab to view all student activity.</div>
+
+        <div class="tabs">
+          <button class="tab active" id="tabLogin">Log In</button>
+          <button class="tab" id="tabSignup">Sign Up</button>
+          <button class="tab" id="tabAdmin">Admin</button>
+        </div>
+
+        <div class="form-error" id="authError"></div>
+
+        <div id="loginForm">
+          <div class="field"><label for="loginUsername">Username</label><input type="text" id="loginUsername" placeholder="e.g. ahmad_23" autocomplete="username"></div>
+          <div class="field"><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password"></div>
+          <button class="btn-primary" id="loginBtn">Log In</button>
+        </div>
+
+        <div id="signupForm" class="hidden">
+          <div class="field"><label for="signupName">Full Name</label><input type="text" id="signupName" placeholder="e.g. Ahmad Khan"></div>
+          <div class="field"><label for="signupUsername">Choose a Username</label><input type="text" id="signupUsername" placeholder="letters, numbers, underscore only" autocomplete="username"></div>
+          <div class="field">
+            <label for="signupPassword">Choose a Password</label>
+            <input type="password" id="signupPassword" placeholder="at least 4 characters" autocomplete="new-password">
+            <div class="pw-meter" id="pwMeter" aria-hidden="true"><div class="pw-fill" id="pwFill"></div></div>
+            <div class="pw-note" id="pwNote"></div>
+          </div>
+          <button class="btn-primary" id="signupBtn">Create Account</button>
+        </div>
+
+        <div id="adminForm" class="hidden">
+          <div class="field"><label for="adminPassword">Admin Access Key</label><input type="password" id="adminPassword" placeholder="Enter the admin key"></div>
+          <button class="btn-primary" id="adminBtn">Enter Admin Panel</button>
+        </div>
+
+        <div class="auth-note" id="authNote">Data is stored securely for this portal so results can be reviewed later. This is a class-project demo, not intended for real sensitive credentials.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= STUDENT DASHBOARD ================= -->
+  <div id="dashboardScreen" class="hidden">
+    <div class="dash-hero">
+      <div class="eyebrow">Your Portal</div>
+      <h1 class="title">Welcome back, <em id="dashName">there</em></h1>
+      <p class="lede">Take a fresh assessment any time — every attempt pulls a new, randomly shuffled set of questions across all five categories.</p>
+      <div class="hero-actions">
+        <button class="btn-cta" id="startBtn">Start New Assessment →</button>
+        <button class="btn-outline" id="simBtn">🎣 Phishing Inbox Drill</button>
+        <button class="btn-outline" id="glossaryBtn">📖 Glossary</button>
+      </div>
+    </div>
+    <!-- Two-column dashboard: progress stats stay in the main column, while
+         history and learning material live in a sticky side panel so a student
+         can see where they stand and what to study without scrolling. -->
+    <div class="dash-layout">
+
+      <div class="dash-main">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="num" id="statAttempts">0</div><div class="label">Assessments Taken</div></div>
+          <div class="stat-card"><div class="num" id="statBest">—</div><div class="label">Best Score</div></div>
+          <div class="stat-card"><div class="num" id="statAvg">—</div><div class="label">Average Score</div></div>
+        </div>
+
+        <div class="panel-block" id="trendBlock">
+          <h3>Score Trend</h3>
+          <p class="panel-lede" id="trendLede">Your scores over time appear here after two or more assessments.</p>
+          <div id="trendChart"></div>
+        </div>
+
+        <div class="panel-block">
+          <h3>Your Progress by Area</h3>
+          <p class="panel-lede" id="progressLede">Once you complete an assessment, your strengths and weak spots across the five categories appear here.</p>
+          <div id="dashProgress"></div>
+        </div>
+      </div>
+
+      <aside class="dash-side" aria-label="History and learning resources">
+        <div class="side-panel">
+          <div class="side-tabs" role="tablist">
+            <button class="side-tab active" id="sideTabHistory" role="tab" aria-selected="true" aria-controls="sidePaneHistory">Past Attempts</button>
+            <button class="side-tab" id="sideTabLearn" role="tab" aria-selected="false" aria-controls="sidePaneLearn">Keep Learning</button>
+            <button class="side-tab" id="sideTabBadges" role="tab" aria-selected="false" aria-controls="sidePaneBadges">Badges</button>
+          </div>
+
+          <div class="side-pane" id="sidePaneHistory" role="tabpanel" aria-labelledby="sideTabHistory">
+            <div id="historyList"><div class="empty-state">No assessments yet — take your first one above.</div></div>
+          </div>
+
+          <div class="side-pane hidden" id="sidePaneLearn" role="tabpanel" aria-labelledby="sideTabLearn">
+            <p class="panel-lede" id="learnLede">Free, well-established channels covering everything this assessment tests. Worth a watch before your next attempt.</p>
+            <div id="dashResources"></div>
+          </div>
+
+          <div class="side-pane hidden" id="sidePaneBadges" role="tabpanel" aria-labelledby="sideTabBadges">
+            <p class="panel-lede" id="badgeLede">Milestones you have unlocked so far.</p>
+            <div id="dashBadges"></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <!-- ================= PHISHING SIMULATION ================= -->
+  <div id="simScreen" class="hidden">
+    <div class="dash-hero">
+      <div class="eyebrow">Practice Lab</div>
+      <h1 class="title">Phishing <em>inbox drill</em></h1>
+      <p class="lede">Five messages, some genuine and some not. Judge each one, then see exactly which signals gave it away. Not every unexpected email is an attack — spotting the real ones matters too.</p>
+      <div class="sim-bar">
+        <span class="sim-score" id="simScore">5 messages to judge</span>
+        <button class="btn-outline sim-small hidden" id="simReset">↺ Reset drill</button>
+        <button class="btn-outline sim-small" id="simBackBtn">← Back to Dashboard</button>
+      </div>
+    </div>
+    <div id="simList"></div>
+  </div>
+
+  <!-- ================= GLOSSARY ================= -->
+  <div id="glossaryScreen" class="hidden">
+    <div class="dash-hero">
+      <div class="eyebrow">Reference</div>
+      <h1 class="title">Security <em>glossary</em></h1>
+      <p class="lede">Plain-language definitions for every term used in this portal. Search to filter.</p>
+      <input type="text" id="glossarySearch" class="gloss-search" placeholder="Search terms, e.g. phishing, MFA, ransomware…">
+      <button class="btn-outline sim-small" id="glossBackBtn" style="margin-top:14px;">← Back to Dashboard</button>
+    </div>
+    <div class="panel-block"><div id="glossaryList"></div></div>
+  </div>
+
+  <!-- ================= ADMIN DASHBOARD ================= -->
+  <div id="adminScreen" class="hidden">
+    <div class="dash-hero">
+      <div class="eyebrow">Admin Overview</div>
+      <h1 class="title">Student <em>activity report</em></h1>
+      <p class="lede">Every registered student's assessment activity, aggregated in one place. Click a row to see their full attempt history.</p>
+      <button class="btn-outline" id="exportBtn">⬇ Export CSV Report</button>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num" id="adStatStudents">0</div><div class="label">Registered Students</div></div>
+      <div class="stat-card"><div class="num" id="adStatAttempts">0</div><div class="label">Total Assessments</div></div>
+      <div class="stat-card"><div class="num" id="adStatAvg">—</div><div class="label">Class Average</div></div>
+    </div>
+    <div class="panel-block">
+      <h3>Students</h3>
+      <div class="admin-row header">
+        <span>Name / Username</span><span>Last Attempt</span><span>Tries</span><span>Best</span><span>Avg</span><span>Status</span>
+      </div>
+      <div id="adminList"><div class="loading-text">Loading student data…</div></div>
+    </div>
+  </div>
+
+  <!-- ================= QUIZ ================= -->
+  <div class="quiz-wrap" id="quizWrap">
+    <div class="progress-label">
+      <span id="progressText">QUESTION 1 / 15</span>
+      <span class="timer-wrap"><span class="timer-ring" id="timerRing"><span class="timer-text" id="timerText">45s</span></span></span>
+      <span id="progressCat">PHISHING &amp; SOCIAL ENGINEERING</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="q-card">
+      <div class="q-cat" id="qCat">Category</div>
+      <div class="q-text" id="qText">Question text</div>
+      <div class="options" id="qOptions"></div>
+      <button class="btn-dark next-btn" id="nextBtn" disabled>Next Question →</button>
+    </div>
+  </div>
+
+  <!-- ================= RESULTS ================= -->
+  <div class="results-wrap" id="resultsWrap">
+    <div class="stamp-zone"><div class="stamp" id="stampEl">CLEARED</div></div>
+    <div class="score-summary">
+      <div class="score-big" id="scoreBig">0%</div>
+      <div class="score-sub" id="scoreSub">0 of 15 correct</div>
+    </div>
+    <div class="cat-breakdown" id="catBreakdown"></div>
+    <div class="review-block" id="reviewBlock"></div>
+    <div class="msg-card" id="msgCard"></div>
+    <div class="action-row">
+      <button class="primary" id="retakeBtn">↺ Take Another Assessment</button>
+      <button id="certBtn" class="hidden">🏅 Download Certificate</button>
+      <button id="printBtn">🖨 Print Results</button>
+      <button id="dashboardBtn">← Back to Dashboard</button>
+    </div>
+    <div class="footer-note">Feedback thresholds: 75%+ Strong · 45–74% Developing · Below 45% Needs Attention.</div>
+  </div>
+
+</div>
+
+<script>
+/* ============ ADMIN ACCESS KEY — change this to your own key ============ */
+const ADMIN_PASSWORD = "admin123";
+
+/* ============ QUESTION BANK (deliberately close, plausible distractors) ============ */
+const questions = [
+  /* ---------- PHISHING & SOCIAL ENGINEERING ---------- */
+  {cat:"Phishing & Social Engineering", text:"A courier SMS says your parcel is held pending a small customs fee — and you genuinely are expecting a delivery. Which single detail most reliably tells you it is fake?",
+   options:["The message arrived late at night, outside business hours","The link points to a domain that is not the courier's own","The fee asked for is very small rather than a large amount","It opens with 'Dear Customer' instead of using your name"],
+   correct:1, explain:"Odd timing, small amounts and generic greetings all occur in real courier messages too — they are weak signals. The destination domain is the one thing an attacker cannot fake, so it is the only reliable check."},
+
+  {cat:"Phishing & Social Engineering", text:"An email from your manager's slightly-altered address asks you to buy gift cards urgently. You reply to query it and get a fast, convincing answer. What does that reply prove?",
+   options:["The request is genuine — an impostor could not respond that quickly","Nothing at all, because the attacker controls the mailbox you replied to","The account was truly compromised rather than merely spoofed","At minimum that the message passed the company's phishing filters"],
+   correct:1, explain:"Replying only ever reaches whoever owns that address — and here that is the attacker, who will happily answer instantly. Verification has to travel over a channel you chose yourself, not one the message gave you."},
+
+  {cat:"Phishing & Social Engineering", text:"Which of these situations is best described as pretexting rather than phishing?",
+   options:["A bulk email posing as an IT notice that your password expires today","A caller inventing a believable role as an external auditor to draw out details","A cloned login page copied pixel-for-pixel from your company's sign-in portal","A malicious QR code pasted over the real one on a parking meter"],
+   correct:1, explain:"All four are social-engineering attacks, which is what makes this close. Pretexting is defined by the attacker building and sustaining a false identity or scenario in conversation; the other three rely on a lure the victim clicks or scans."},
+
+  {cat:"Phishing & Social Engineering", text:"You suspect an email is phishing but you're not sure. Which first step gives you the most information at the least risk?",
+   options:["Open the link in a private browsing window but do not log in","Reply to the sender and ask them to confirm the request is genuine","Inspect the full sender header and hover the link without clicking it","Forward it to a colleague to see whether they received it as well"],
+   correct:2, explain:"Private mode does not stop a drive-by download, replying confirms your address is live, and forwarding just spreads the risk sideways. Reading the header and hovering costs nothing and never contacts the attacker's server."},
+
+  {cat:"Phishing & Social Engineering", text:"Phishing has shifted heavily towards WhatsApp and LinkedIn instead of email. Why does that shift work so well for attackers?",
+   options:["Messages on these platforms are sent without any transport encryption","These channels rarely apply the link scanning that email gateways do","Links inside an app cannot be inspected at all before being tapped","Mobile browsers skip certificate checks inside in-app browser windows"],
+   correct:1, explain:"These apps are encrypted in transit, links can be long-pressed to preview, and certificates are still validated. What is genuinely missing is the corporate mail gateway that would have stripped or flagged the same link in email."},
+
+  {cat:"Phishing & Social Engineering", text:"A supplier emails updated bank details for an invoice you were already expecting, with the correct reference and amount. What is the right response?",
+   options:["Pay it, since the invoice number and amount match your own records","Confirm the change by replying on the same email thread before paying","Ring the supplier on the number you held before this email arrived","Send a small test payment first, then release the remaining balance"],
+   correct:2, explain:"Matching details are expected — invoice fraud usually follows a real mailbox compromise, so the attacker can see the genuine paperwork. A test payment still sends money to the criminal. Only out-of-band verification on a previously known number breaks the loop."},
+
+  /* ---------- PASSWORDS & AUTHENTICATION ---------- */
+  {cat:"Passwords & Authentication", text:"Consider two passwords: 'X7#kQ2!v' and 'copper-village-tuna-glass'. Which resists cracking better, and why?",
+   options:["The first, because mixed character types matter more than length","The second, because its extra length outweighs its simpler characters","They are broadly equal, as both carry a similar amount of randomness","The second, but only if all four words are genuinely obscure ones"],
+   correct:1, explain:"Guessing effort scales with total possibilities, and length drives that far harder than symbol variety: eight mixed characters fall well before a four-word random phrase. The words need to be randomly chosen, not rare — 'obscure' is a common misconception."},
+
+  {cat:"Passwords & Authentication", text:"A service offers you all four options below for a second factor. Which should you prefer?",
+   options:["A one-time numeric code delivered to you by SMS text message","A rotating code generated by an authenticator app on your phone","A hardware security key or passkey cryptographically bound to the site","A one-time sign-in link emailed to your registered recovery address"],
+   correct:2, explain:"All four beat a password alone, so this is about ranking. SMS falls to SIM swapping and email inherits that inbox's weaknesses; app codes are solid but can still be typed into a fake page. Only a key or passkey refuses to authenticate to the wrong domain."},
+
+  {cat:"Passwords & Authentication", text:"An MFA push notification appears on your phone while you are doing nothing at all. Beyond denying it, what matters most?",
+   options:["Treat the password as already compromised and change it immediately","Ignore it unless the same prompts start arriving repeatedly","Approve it once so you can see which service triggered the request","Deny it, then go and switch on MFA for your remaining accounts"],
+   correct:0, explain:"A push can only be triggered by someone who already has your correct password — that is the real news here. Waiting for repeats is exactly what MFA-fatigue attacks rely on, and approving even once hands over the account."},
+
+  {cat:"Passwords & Authentication", text:"A password manager concentrates everything behind one master password. Which practice reduces that single-point-of-failure risk the most?",
+   options:["Rotating the master password every couple of months on a schedule","Adding a second factor to the vault and keeping the recovery kit offline","Keeping a duplicate copy of the vault on a second cloud service","Choosing a master password that is long but quick to type accurately"],
+   correct:1, explain:"Scheduled rotation tends to push people towards weaker, patterned passwords, and a second cloud copy doubles the attack surface rather than reducing it. A second factor means a stolen master password alone is not enough to open the vault."},
+
+  {cat:"Passwords & Authentication", text:"You use the 'forgot password' link and the site emails your existing password back to you in plain text. What does that tell you?",
+   options:["The site stores passwords reversibly instead of properly hashing them","The site's outbound email is not being encrypted while in transit","The site has already been breached and is quietly warning its users","The site hashes passwords with an outdated algorithm such as MD5"],
+   correct:0, explain:"This is the tempting one: MD5 is outdated, but any hash — even a bad one — is one-way, so it could not be reversed to send you the original. Being able to show you the password proves it was never really hashed at all."},
+
+  {cat:"Passwords & Authentication", text:"Security questions such as 'your mother's maiden name' are treated as a weak factor mainly because:",
+   options:["The answers are frequently discoverable or guessable from public sources","Websites are required by design to store those answers in plain text","The same answers get reused across sites in the way passwords are","They are refreshed far less often than an ordinary account password"],
+   correct:0, explain:"Reuse and infrequent updates are real annoyances, but they are secondary. The core flaw is that the answer is a fact about you, often sitting on a public profile or family record — unlike a password, it was never secret to begin with."},
+
+  /* ---------- MALWARE & RANSOMWARE ---------- */
+  {cat:"Malware & Ransomware", text:"Your files are encrypted and a ransom note appears. You do have a backup taken last night. What is the correct first action?",
+   options:["Restore last night's backup straight onto the affected machine","Disconnect the device from the network before doing anything else","Run a full antivirus scan first so the ransomware is removed","Copy the files that still open onto an external drive immediately"],
+   correct:1, explain:"Every other option lets the infection keep working: restoring or scanning leaves it live on a connected machine, and plugging in an external drive gives it a fresh target to encrypt. Isolation first, recovery second."},
+
+  {cat:"Malware & Ransomware", text:"Which backup arrangement actually survives a ransomware incident?",
+   options:["A cloud folder that syncs your changes automatically in real time","An external hard drive left permanently plugged into the machine","A copy held offline, or in versioned storage that cannot be overwritten","A second partition on the same internal disk, refreshed each night"],
+   correct:2, explain:"Ransomware encrypts whatever the machine can write to — and real-time sync obediently copies the encrypted versions up to the cloud. A backup only counts if the infected computer has no ability to alter it."},
+
+  {cat:"Malware & Ransomware", text:"What is the defining difference between a worm and a virus?",
+   options:["A worm propagates across a network without any user action at all","A worm destroys data whereas a virus only replicates itself quietly","A worm conceals itself inside legitimate software the user installs","A worm attacks servers while a virus targets personal home devices"],
+   correct:0, explain:"Both can be destructive, both can target anything, and hiding inside legitimate software describes a Trojan. The classification rests purely on propagation: a virus needs a host file and a human, a worm spreads on its own."},
+
+  {cat:"Malware & Ransomware", text:"A free PDF converter you downloaded works perfectly, but afterwards your browser has a new default search engine and shows extra ads. What most likely happened?",
+   options:["The installer quietly bundled adware alongside the tool you wanted","The PDF you converted carried an embedded macro virus in its payload","Your browser settings were simply reset by an automatic update","A tracking cookie from that website altered your search preferences"],
+   correct:0, explain:"Cookies cannot change your default search engine, and an update would not point you at an unfamiliar one. Bundled adware is the classic business model of 'free' utilities — the tool works precisely so you do not uninstall it."},
+
+  {cat:"Malware & Ransomware", text:"Why do attackers concentrate so heavily on software that has not been patched?",
+   options:["Unpatched programs run with higher system privileges than updated ones","Publishing the patch reveals the flaw, which is then used against late updaters","Older releases lack encryption that newer versions always include","Antivirus products stop scanning applications once they are out of date"],
+   correct:1, explain:"Privileges and antivirus coverage do not change with version age. The uncomfortable reality is that the fix itself is the tip-off: once a patch ships, attackers study it to build an exploit and race the people who have not applied it."},
+
+  {cat:"Malware & Ransomware", text:"Paying a ransomware demand is discouraged primarily because:",
+   options:["The payment is traceable and may itself be unlawful in some jurisdictions","Recovery is often partial anyway and the payment funds further attacks","Decryption keys handed over by attackers almost never work in practice","Cyber-insurance policies automatically void any claim once a ransom is paid"],
+   correct:1, explain:"Keys usually do work at least partly — gangs need a reputation to keep earning — and legal and insurance positions vary by country and policy. The consistent argument is that files often come back incomplete while your money finances the next victim's attack."},
+
+  /* ---------- SAFE BROWSING & PRIVACY ---------- */
+  {cat:"Safe Browsing & Privacy", text:"A shopping site you have never used before shows HTTPS and a valid padlock. What exactly does that guarantee?",
+   options:["That traffic to the site is encrypted, and nothing about the seller","That the company behind the site was verified by a certificate authority","That any card details you enter will be stored securely on their servers","That the domain is not an imitation of a well-known retail brand"],
+   correct:0, explain:"Most certificates today are issued automatically to anyone who controls the domain — including a scammer with a look-alike name — and they say nothing about how data is stored afterwards. The padlock covers the pipe, not the person at the other end."},
+
+  {cat:"Safe Browsing & Privacy", text:"Opening a private or incognito window prevents which of the following?",
+   options:["Your internet provider from recording which websites you visited","Local history and cookies from persisting once the window is closed","Websites from fingerprinting your browser and device configuration","Your employer's network monitoring from logging the traffic you generate"],
+   correct:1, explain:"Private mode is a local housekeeping feature, not a cloak. Your ISP, your employer's network and the sites themselves all see exactly what they saw before — only the record on this device is discarded."},
+
+  {cat:"Safe Browsing & Privacy", text:"Reviewing permission requests from four newly installed apps, which one most deserves a second look?",
+   options:["A ride-hailing app asking for your location while the app is in use","A photo editing app asking for access to your whole photo library","A weather app asking for location continuously, including in the background","A banking app asking for camera access so you can scan a cheque"],
+   correct:2, explain:"Three of these match what the app visibly does, even where the scope is broad. Continuous background location goes far beyond showing a forecast — a weather app only needs your position at the moment you open it."},
+
+  {cat:"Safe Browsing & Privacy", text:"On a cookie banner, what is the practical difference between 'Accept all' and 'Reject non-essential'?",
+   options:["Rejecting removes the advertising that appears on the pages you visit","Rejecting limits third-party tracking of you across other websites","Accepting keeps you signed in, while rejecting will log you out","Rejecting stops the website from being able to see your IP address"],
+   correct:1, explain:"You will still see ads, still stay logged in via essential cookies, and the site still sees your IP because it has to. What changes is whether third parties get to stitch your activity together across unrelated sites."},
+
+  {cat:"Safe Browsing & Privacy", text:"You learn that a service you use has suffered a data breach. What is the most useful first step?",
+   options:["Change that password everywhere you happen to have reused it","Delete your account with the breached service altogether","Freeze the payment card you had stored on that particular site","Run a full antivirus scan on every device you used with the site"],
+   correct:0, explain:"The breach happened on their servers, so your devices are not the issue and deleting the account does not recall data already taken. The live danger is credential stuffing — attackers trying that same pair everywhere else you used it."},
+
+  {cat:"Safe Browsing & Privacy", text:"Why is browsing data still valuable to data brokers even when no name is attached to it?",
+   options:["Patterns in the data are distinctive enough to be re-linked to a person","The records include the passwords typed into each site that was visited","Anonymised records are legally exempt from every privacy regulation","Browsers attach your signed-in account address to every page request"],
+   correct:0, explain:"Passwords are not in that stream, and 'anonymous' data loses its exemption the moment it can identify someone. A handful of routine locations and timings is often unique enough to point back to one individual."},
+
+  /* ---------- NETWORK & WI-FI SECURITY ---------- */
+  {cat:"Network & Wi-Fi Security", text:"In a cafe you see two networks: 'CafeWiFi', whose password is on your receipt, and 'CafeWiFi Free', which is open. What is the safest reading of this?",
+   options:["The open one is fine so long as you avoid banking while connected","The open one may be an impostor hotspot, so use the password-protected one","Both are equally safe now that almost all web traffic uses HTTPS","The protected one is only trustworthy if its password changes daily"],
+   correct:1, explain:"A near-identical extra name is the signature of an evil-twin hotspot set up to sit between you and the internet. Avoiding banking or relying on HTTPS does not help with everything else it can see, redirect or prompt you for."},
+
+  {cat:"Network & Wi-Fi Security", text:"You connect to public Wi-Fi through a VPN. Which risk does the VPN NOT remove?",
+   options:["The network operator reading the actual contents of your traffic","Malware already present on your laptop sending your data outward","Other users on the network observing which sites you look up","A rogue hotspot intercepting requests you send without encryption"],
+   correct:1, explain:"A VPN wraps the connection, which handles everything an eavesdropper on that network could do. It has no view into your own machine — an infection inside the tunnel is simply carried along with your legitimate traffic."},
+
+  {cat:"Network & Wi-Fi Security", text:"You want one router change that delivers a genuine security improvement. Which do you make?",
+   options:["Hide the network name so it no longer appears in nearby scans","Turn off remote administration of the router from the internet","Switch on MAC address filtering so only known devices connect","Lower the transmit power so the signal barely reaches outdoors"],
+   correct:1, explain:"Hidden names still broadcast in probe traffic and MAC addresses are trivially cloned — both are security theatre. An exposed admin interface, however, is a real doorway that gets scanned and brute-forced constantly."},
+
+  {cat:"Network & Wi-Fi Security", text:"Why is it recommended to put smart TVs, cameras and plugs on a separate guest network?",
+   options:["It stops those devices from slowing down the rest of your network","A compromised device is then unable to reach your PCs and phones","Guest networks apply stronger encryption to device traffic by default","It prevents the manufacturers from collecting usage data about you"],
+   correct:1, explain:"Guest networks use the same encryption, and the manufacturer still receives whatever the device sends. The point is segmentation: cheap IoT gear is rarely patched, so you keep its compromise away from the machines that hold your data."},
+
+  {cat:"Network & Wi-Fi Security", text:"Your router's manufacturer stopped releasing firmware updates for it three years ago. What does that actually mean for you?",
+   options:["It will gradually get slower as newer wireless standards take over","Any flaws found since then stay open permanently and are publicly listed","It will soon stop connecting reliably to newer phones and laptops","Its encryption quietly downgrades itself to an older, weaker standard"],
+   correct:1, explain:"Nothing degrades on its own — it will keep working at the same speed with the same encryption. The problem is one-directional: vulnerabilities discovered after end-of-support are published in public databases and will never be fixed on your device."},
+
+  {cat:"Network & Wi-Fi Security", text:"For a typical home user, what is WPA3's main practical improvement over WPA2?",
+   options:["It conceals the network name from devices scanning in the area","It protects a weak Wi-Fi password against offline guessing attacks","It roughly doubles the maximum throughput of the wireless link","It removes the need to set a network password on the router at all"],
+   correct:1, explain:"WPA3 changes the handshake, not the name broadcast or the speed. Under WPA2 someone could capture the handshake and grind through password guesses offline at leisure; WPA3's design forces every guess to be made against the router itself."}
+];
+
+/* ============ LEARNING RESOURCES ============ */
+/* Single source of truth for the channel list so the dashboard and the
+   post-assessment results page can never drift apart. Each entry declares the
+   assessment categories it best covers, which lets the dashboard highlight the
+   most relevant channel for a student's weakest area. */
+const RESOURCES = [
+  {name:"NetworkChuck", url:"https://www.youtube.com/@NetworkChuck",
+   desc:"High-energy, beginner-friendly intro to networking & cyber security fundamentals.",
+   covers:["Network & Wi-Fi Security","Safe Browsing & Privacy"]},
+  {name:"Professor Messer", url:"https://www.youtube.com/@professormesser",
+   desc:"Clear, structured lessons on core security concepts, great for absolute beginners.",
+   covers:["Passwords & Authentication","Malware & Ransomware","Network & Wi-Fi Security"]},
+  /* Channel was rebranded and the old @TheCyberMentor handle now 404s;
+     @TCMSecurityAcademy is the current live handle for the same channel. */
+  {name:"The Cyber Mentors", url:"https://www.youtube.com/@TCMSecurityAcademy",
+   desc:"Practical, everyday-focused security awareness and career guidance.",
+   covers:["Phishing & Social Engineering","Passwords & Authentication"]},
+  {name:"HackerSploit", url:"https://www.youtube.com/@HackerSploit",
+   desc:"Structured, beginner-friendly walkthroughs of core security fundamentals.",
+   covers:["Malware & Ransomware","Safe Browsing & Privacy"]}
+];
+
+/* Builds the resource grid. Passing a category marks the channels that cover
+   it with a "Recommended for you" flag. */
+function buildResourceGrid(focusCat){
+  const cards = RESOURCES.map(r => {
+    const isFocus = focusCat && r.covers.includes(focusCat);
+    const tag = isFocus ? '<div class="r-flag">Recommended for you</div>' : '';
+    return `<a class="resource-card${isFocus ? ' is-focus' : ''}" href="${r.url}" target="_blank" rel="noopener">`
+         + `<div class="r-name">${r.name}</div><div class="r-desc">${r.desc}</div>${tag}</a>`;
+  }).join('');
+  return `<div class="resource-grid">${cards}</div>`;
+}
+
+/* ============ SCORE TREND CHART ============ */
+/* Hand-rolled inline SVG rather than a charting library: one dependency fewer,
+   works offline and inside the sandboxed preview, and the shape needed here is
+   just a polyline with dots. */
+function renderTrend(history){
+  const block = document.getElementById('trendBlock');
+  const lede = document.getElementById('trendLede');
+  const host = document.getElementById('trendChart');
+  const chron = history.slice().sort((a,b) => a.ts - b.ts);
+
+  if(chron.length < 2){
+    host.innerHTML = '';
+    lede.textContent = 'Your scores over time appear here after two or more assessments.';
+    return;
+  }
+
+  const W = 560, H = 180, padL = 34, padR = 12, padT = 14, padB = 26;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = chron.length;
+  const x = i => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const y = p => padT + plotH - (p / 100) * plotH;
+
+  const grid = [0, 25, 50, 75, 100].map(v =>
+    `<line x1="${padL}" y1="${y(v)}" x2="${W - padR}" y2="${y(v)}" stroke="#1A2C49" stroke-width="1"/>`
+    + `<text x="${padL - 7}" y="${y(v) + 3.5}" fill="#8CA3C0" font-size="9" text-anchor="end" font-family="monospace">${v}</text>`
+  ).join('');
+
+  const line = chron.map((r, i) => `${x(i)},${y(r.pct)}`).join(' ');
+  const area = `${padL},${y(0)} ${line} ${x(n-1)},${y(0)}`;
+
+  const dots = chron.map((r, i) => {
+    const colour = r.pct >= 75 ? '#2FBF8F' : r.pct >= 45 ? '#F2A93B' : '#F0556B';
+    const d = new Date(r.ts).toLocaleDateString(undefined, {month:'short', day:'numeric'});
+    return `<circle cx="${x(i)}" cy="${y(r.pct)}" r="4" fill="${colour}" stroke="#101B30" stroke-width="2">`
+         + `<title>${d} — ${r.pct}%${r.mode === 'practice' ? ' (practice)' : ''}</title></circle>`;
+  }).join('');
+
+  /* Only label the ends when there are many points, otherwise they collide. */
+  const labels = chron.map((r, i) => {
+    if(n > 6 && i !== 0 && i !== n - 1) return '';
+    const d = new Date(r.ts).toLocaleDateString(undefined, {month:'short', day:'numeric'});
+    const anchorAttr = i === 0 ? 'start' : i === n - 1 ? 'end' : 'middle';
+    return `<text x="${x(i)}" y="${H - 8}" fill="#8CA3C0" font-size="9" text-anchor="${anchorAttr}" font-family="monospace">${d}</text>`;
+  }).join('');
+
+  host.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="trend-svg" role="img" aria-label="Score trend across ${n} attempts">
+    <defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${grid}
+    <polygon points="${area}" fill="url(#trendFill)"/>
+    <polyline points="${line}" fill="none" stroke="#06B6D4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${dots}${labels}
+  </svg>`;
+
+  const first = chron[0].pct, last = chron[n-1].pct, delta = last - first;
+  lede.textContent = delta > 0
+    ? `Up ${delta} points since your first attempt — ${first}% then, ${last}% now.`
+    : delta < 0
+      ? `Down ${Math.abs(delta)} points from your first attempt (${first}% → ${last}%). Try a focused practice run below.`
+      : `Holding steady at ${last}% across ${n} attempts.`;
+}
+
+/* ============ SUB-SCREEN NAVIGATION ============ */
+/* The drill and glossary are peers of the dashboard rather than modals, so a
+   single helper swaps between them and keeps scroll position sane. */
+const simScreen = document.getElementById('simScreen');
+const glossaryScreen = document.getElementById('glossaryScreen');
+
+function showSubScreen(which){
+  dashboardScreen.classList.toggle('hidden', which !== 'dash');
+  simScreen.classList.toggle('hidden', which !== 'sim');
+  glossaryScreen.classList.toggle('hidden', which !== 'glossary');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('simBtn').addEventListener('click', () => {
+  renderInbox();
+  showSubScreen('sim');
+});
+document.getElementById('simBackBtn').addEventListener('click', () => showSubScreen('dash'));
+document.getElementById('simReset').addEventListener('click', renderInbox);
+
+document.getElementById('glossaryBtn').addEventListener('click', () => {
+  document.getElementById('glossarySearch').value = '';
+  renderGlossary('');
+  showSubScreen('glossary');
+});
+document.getElementById('glossBackBtn').addEventListener('click', () => showSubScreen('dash'));
+document.getElementById('glossarySearch').addEventListener('input', e => renderGlossary(e.target.value));
+
+/* ============ GLOSSARY ============ */
+const GLOSSARY = [
+  {t:'Phishing', c:'Phishing', d:'A fraudulent message that impersonates a trusted sender to trick you into revealing credentials, payment details, or installing malware.'},
+  {t:'Spear phishing', c:'Phishing', d:'A phishing attack aimed at one specific person, personalised with real details about them or their organisation so it reads as credible.'},
+  {t:'Pretexting', c:'Phishing', d:'Social engineering where the attacker invents and sustains a false identity or scenario — an auditor, a new colleague — to draw information out of you in conversation.'},
+  {t:'Business Email Compromise (BEC)', c:'Phishing', d:'Fraud in which an attacker impersonates a senior figure or supplier to authorise a payment or divulge data. Gift-card and invoice-redirection scams are the common forms.'},
+  {t:'Smishing / Vishing', c:'Phishing', d:'Phishing delivered by SMS (smishing) or voice call (vishing) rather than email. The medium changes; the manipulation does not.'},
+  {t:'Typosquatting', c:'Phishing', d:'Registering a domain that differs from a real one by a character or two — paypa1.com for paypal.com — so a hurried glance reads it as genuine.'},
+
+  {t:'Multi-Factor Authentication (MFA)', c:'Authentication', d:'Requiring a second, independent proof of identity in addition to a password, such as an app code, hardware key, or biometric.'},
+  {t:'Passkey', c:'Authentication', d:'A cryptographic credential bound to a specific website and stored on your device. It cannot be phished, because it refuses to authenticate to the wrong domain.'},
+  {t:'MFA fatigue', c:'Authentication', d:'An attack that floods you with repeated approval prompts, betting you will approve one to stop the noise. An unexpected prompt means your password is already known.'},
+  {t:'Credential stuffing', c:'Authentication', d:'Automatically trying username and password pairs leaked from one breach against many other sites, exploiting password reuse.'},
+  {t:'Brute force', c:'Authentication', d:'Systematically trying every possible combination until one works. Length defeats it far more effectively than adding symbols.'},
+  {t:'Password manager', c:'Authentication', d:'An application that generates and stores a unique strong password for every account behind one master password, removing the need to memorise or reuse.'},
+  {t:'Hashing', c:'Authentication', d:'A one-way transformation used to store passwords. If a site can email you your existing password, it never really hashed it.'},
+  {t:'SIM swapping', c:'Authentication', d:'An attacker persuades a mobile network to move your number to their SIM, capturing every SMS code sent to you. This is why SMS is the weakest second factor.'},
+
+  {t:'Malware', c:'Malware', d:'Any software written to damage, disrupt, or gain unauthorised access to a system. An umbrella term covering viruses, worms, Trojans, ransomware, spyware and adware.'},
+  {t:'Ransomware', c:'Malware', d:'Malware that encrypts your files and demands payment for the decryption key. Offline or immutable backups are the only reliable defence.'},
+  {t:'Trojan', c:'Malware', d:'Malware disguised as legitimate, useful software so the user installs it willingly. Defined by deception, not by how it spreads.'},
+  {t:'Worm', c:'Malware', d:'Malware that propagates across a network by itself, needing no host file and no user action — the key difference from a virus.'},
+  {t:'Virus', c:'Malware', d:'Malicious code that attaches to a host file and spreads when a user runs it. Unlike a worm, it needs human help to travel.'},
+  {t:'Spyware', c:'Malware', d:'Software that covertly monitors activity — keystrokes, screens, location — and reports it back to an attacker.'},
+  {t:'Adware', c:'Malware', d:'Software that injects advertising or hijacks browser settings, most often arriving bundled inside a "free" utility installer.'},
+  {t:'Zero-day', c:'Malware', d:'A vulnerability exploited before the vendor has released a fix — they had zero days of warning. Distinct from an unpatched known flaw.'},
+  {t:'Patch', c:'Malware', d:'An update that fixes a known flaw. Publishing one also reveals the flaw, so delaying installation is itself a risk.'},
+
+  {t:'HTTPS', c:'Browsing', d:'An encrypted connection between browser and site. It protects data in transit — it does not verify that the business behind the site is honest.'},
+  {t:'Digital certificate', c:'Browsing', d:'The file that enables HTTPS. Most are issued automatically to whoever controls a domain, including an attacker with a look-alike name.'},
+  {t:'Cookie', c:'Browsing', d:'A small file a site stores in your browser. Essential cookies keep you logged in; third-party tracking cookies follow you across unrelated sites.'},
+  {t:'Browser fingerprinting', c:'Browsing', d:'Identifying a visitor from the unique combination of their device, fonts, screen size and settings — no cookie required, and private mode does not prevent it.'},
+  {t:'Private / incognito mode', c:'Browsing', d:'Discards local history and cookies when the window closes. Your ISP, employer, and the sites themselves still see everything.'},
+  {t:'Data broker', c:'Browsing', d:'A company that aggregates and sells behavioural data. Even without a name attached, distinctive patterns can often be traced back to one person.'},
+  {t:'Oversharing', c:'Browsing', d:'Publishing details — location, routine, workplace, travel dates — that let an attacker impersonate you or answer your security questions.'},
+
+  {t:'VPN', c:'Network', d:'Encrypts your traffic and masks your IP from the local network. It does nothing about malware already running on your own device.'},
+  {t:'Firewall', c:'Network', d:'A gatekeeper that permits or blocks network traffic according to rules. Not a virus scanner and not an ad blocker.'},
+  {t:'Evil twin hotspot', c:'Network', d:'A rogue Wi-Fi access point named to imitate a legitimate one, so victims connect through the attacker.'},
+  {t:'WPA2 / WPA3', c:'Network', d:'Wi-Fi encryption standards. WPA3 blocks the offline password-guessing attack that WPA2 allows, forcing every guess to go through the router.'},
+  {t:'WEP', c:'Network', d:'An obsolete Wi-Fi encryption standard with well-known flaws. Breakable in minutes and should never be used.'},
+  {t:'MAC address filtering', c:'Network', d:'Restricting a network to listed device addresses. Largely security theatre, since those addresses are trivially cloned.'},
+  {t:'Network segmentation', c:'Network', d:'Separating devices onto different networks — for example smart devices on a guest network — so a compromise of one cannot reach the rest.'},
+  {t:'End-of-support', c:'Network', d:'The point after which a vendor issues no further security updates. Flaws found from then on are published publicly and never fixed on that device.'},
+
+  {t:'Social engineering', c:'General', d:'Manipulating people rather than software — exploiting urgency, authority, fear, or helpfulness to get access.'},
+  {t:'Data breach', c:'General', d:'An incident exposing stored data. The immediate personal risk is credential stuffing wherever you reused that password.'},
+  {t:'Backup (3-2-1)', c:'General', d:'Three copies of data, on two media types, one kept offsite or offline. The offline copy is what survives ransomware.'},
+  {t:'Principle of least privilege', c:'General', d:'Granting only the minimum access needed for a task, so a compromised account or app can reach as little as possible.'},
+  {t:'Attack surface', c:'General', d:'The total set of points where a system can be attacked. Every extra app, port, or account enlarges it.'}
+];
+
+function renderGlossary(filter){
+  const q = (filter || '').trim().toLowerCase();
+  const hits = GLOSSARY.filter(g => !q || g.t.toLowerCase().includes(q) || g.d.toLowerCase().includes(q) || g.c.toLowerCase().includes(q));
+  const el = document.getElementById('glossaryList');
+  if(!hits.length){
+    el.innerHTML = `<div class="empty-state">No terms match "${filter}".</div>`;
+    return;
+  }
+  el.innerHTML = hits.map(g =>
+    `<div class="gloss-item"><div class="gloss-term">${g.t}<span class="gloss-cat">${g.c}</span></div><div class="gloss-def">${g.d}</div></div>`
+  ).join('');
+}
+
+/* ============ PHISHING INBOX SIMULATION ============ */
+/* An interactive drill: the student judges each message safe or suspicious,
+   then the specific red flags (or reassuring signals) are revealed inline.
+   Deliberately mixes in legitimate mail — an exercise where everything is a
+   scam teaches nothing except "always say phishing". */
+const INBOX = [
+  {
+    id:'m1', phish:true,
+    from:'HR Payroll', addr:'payroll@hr-innerportal-secure.com',
+    subject:'Action required: confirm bank details before Friday payroll',
+    time:'08:14',
+    body:`Dear Employee,<br><br>Our payroll system migration is complete. To receive this month's salary you must re-confirm your bank account within 24 hours, or payment will be held.<br><br><a href="#">Confirm your details here</a><br><br>Regards,<br>HR Payroll Team`,
+    flags:[
+      {txt:'Sender domain is not your organisation — "hr-innerportal-secure.com" is an outsider domain dressed up with reassuring words.', kind:'bad'},
+      {txt:'Manufactured deadline ("within 24 hours", "payment will be held") to stop you checking.', kind:'bad'},
+      {txt:'Asks you to re-enter bank details via a link — payroll changes never work this way.', kind:'bad'},
+      {txt:'Generic "Dear Employee" — real payroll systems know your name.', kind:'bad'}
+    ],
+    verdict:'Classic payroll-diversion fraud. Verify through your HR system directly, never via the email link.'
+  },
+  {
+    id:'m2', phish:false,
+    from:'GitHub', addr:'noreply@github.com',
+    subject:'A new SSH key was added to your account',
+    time:'09:02',
+    body:`Hi there,<br><br>A new SSH key was added to your GitHub account.<br><br>Key fingerprint: SHA256:9lK2...v8Qm<br>If you did not add this key, please review your account security settings.<br><br>Thanks,<br>The GitHub Team`,
+    flags:[
+      {txt:'Sender is the real github.com domain, not a look-alike.', kind:'good'},
+      {txt:'It notifies you of an event rather than demanding an urgent action.', kind:'good'},
+      {txt:'No link asking for credentials — it tells you to visit your settings yourself.', kind:'good'}
+    ],
+    verdict:'Legitimate security notification. Notice it informs without pressuring — that contrast is the tell.'
+  },
+  {
+    id:'m3', phish:true,
+    from:'Microsoft 365', addr:'security@microsott-verify.net',
+    subject:'Unusual sign-in detected — verify identity now',
+    time:'11:47',
+    body:`We detected a sign-in from Lagos, Nigeria.<br><br>If this wasn't you, verify your identity immediately to keep your account.<br><br><a href="#">Verify my account</a><br><br>Microsoft Account Team`,
+    flags:[
+      {txt:'"microsott-verify.net" — one letter swapped in "Microsoft", plus a domain Microsoft does not own.', kind:'bad'},
+      {txt:'Fear-based framing: a foreign login plus "immediately" to trigger a panic click.', kind:'bad'},
+      {txt:'The only route offered is their link — a real alert lets you go to the account page yourself.', kind:'bad'}
+    ],
+    verdict:'Credential-harvesting page behind that button. Open account.microsoft.com yourself and check sign-in activity there.'
+  },
+  {
+    id:'m4', phish:false,
+    from:'Dr. Sana Riaz',
+    addr:'s.riaz@university.edu.pk',
+    subject:'Re: Semester project submission deadline',
+    time:'13:20',
+    body:`Assalam o Alaikum,<br><br>As discussed in class, the project deadline is extended to Monday 24th. Please upload to the usual LMS portal.<br><br>Regards,<br>Dr. Sana Riaz<br>Department of Computer Science`,
+    flags:[
+      {txt:'A reply in an existing thread about something you actually discussed.', kind:'good'},
+      {txt:'University domain, and it points you to the LMS you already use.', kind:'good'},
+      {txt:'No attachment, no link, nothing to enter.', kind:'good'}
+    ],
+    verdict:'Ordinary legitimate email. Not every unexpected message is an attack — over-flagging real mail has its own cost.'
+  },
+  {
+    id:'m5', phish:true,
+    from:'Ahmad Khan (CEO)', addr:'a.khan.ceo@gmail.com',
+    subject:'Quick favour — are you at your desk?',
+    time:'15:05',
+    body:`Hi,<br><br>I'm stuck in meetings and need you to handle something discreetly. Can you purchase 4 gift cards (Rs 10,000 each) for a client gift? Send me the codes and I'll reimburse today.<br><br>Don't discuss with others, it's a surprise.<br><br>Sent from my iPhone`,
+    flags:[
+      {txt:'A senior figure writing from a personal Gmail rather than the company domain.', kind:'bad'},
+      {txt:'Gift cards requested — untraceable and irreversible, the standard ask in CEO fraud.', kind:'bad'},
+      {txt:'"Don\'t discuss with others" — isolation, so nobody talks you out of it.', kind:'bad'},
+      {txt:'Casual opener ("are you at your desk?") to establish contact before the real request.', kind:'bad'}
+    ],
+    verdict:'Business email compromise. Confirm on a number you already have — never through the email itself.'
+  }
+];
+
+let simAnswers = {};
+
+function renderInbox(){
+  simAnswers = {};
+  const wrap = document.getElementById('simList');
+  wrap.innerHTML = INBOX.map((m, i) => `
+    <div class="mail" id="mail-${m.id}">
+      <div class="mail-head">
+        <div class="mail-meta">
+          <div class="mail-from">${m.from} <span class="mail-addr">&lt;${m.addr}&gt;</span></div>
+          <div class="mail-subj">${m.subject}</div>
+        </div>
+        <div class="mail-time">${m.time}</div>
+      </div>
+      <div class="mail-body">${m.body}</div>
+      <div class="mail-actions" id="act-${m.id}">
+        <button class="sim-btn" data-sim="${m.id}" data-choice="safe">Looks legitimate</button>
+        <button class="sim-btn danger" data-sim="${m.id}" data-choice="phish">Suspicious — phishing</button>
+      </div>
+      <div class="mail-reveal hidden" id="rev-${m.id}"></div>
+    </div>`).join('');
+  updateSimScore();
+}
+
+function answerMail(id, choice){
+  if(simAnswers[id]) return;                 // one shot per message
+  const m = INBOX.find(x => x.id === id);
+  const said = choice === 'phish';
+  const right = said === m.phish;
+  simAnswers[id] = right;
+
+  document.getElementById('act-' + id).innerHTML =
+    `<span class="sim-result ${right ? 'ok' : 'no'}">${right ? '\u2713 Correct' : '\u2717 Not quite'}</span>
+     <span class="sim-truth">This message was ${m.phish ? 'phishing' : 'legitimate'}.</span>`;
+
+  const rev = document.getElementById('rev-' + id);
+  rev.innerHTML = `<div class="rev-title">${m.phish ? 'Red flags' : 'Why it checks out'}</div>`
+    + m.flags.map(f => `<div class="rev-flag ${f.kind}">${f.txt}</div>`).join('')
+    + `<div class="rev-verdict">${m.verdict}</div>`;
+  rev.classList.remove('hidden');
+  document.getElementById('mail-' + id).classList.add(right ? 'answered-ok' : 'answered-no');
+  updateSimScore();
+}
+
+function updateSimScore(){
+  const done = Object.keys(simAnswers).length;
+  const right = Object.values(simAnswers).filter(Boolean).length;
+  const el = document.getElementById('simScore');
+  el.textContent = done ? `${right} of ${done} correct — ${INBOX.length - done} left` : `${INBOX.length} messages to judge`;
+  document.getElementById('simReset').classList.toggle('hidden', done === 0);
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-sim]');
+  if(b) answerMail(b.getAttribute('data-sim'), b.getAttribute('data-choice'));
+});
+
+/* ============ PASSWORD STRENGTH ============ */
+/* Scores on the things that actually resist cracking — length first, then
+   variety — and calls out the specific weak patterns the question bank warns
+   students about, so the signup form practises what the assessment preaches. */
+/* These mirror the traps the assessment itself teaches: season+year, leet
+   substitution of a common word, name+birth year. A password matching one is
+   capped low no matter how long or mixed it looks, because cracking tools try
+   exactly these patterns first. */
+const COMMON_PATTERNS = [
+  {re:/^[a-z]+$/i,            msg:'letters only — mix in numbers or symbols'},
+  {re:/^\d+$/,                msg:'digits only — very fast to crack'},
+  {re:/(spring|summer|autumn|winter|fall)\s*[-_]?\s*(19|20)?\d{2}/i,
+                              msg:'season plus year is one of the first patterns cracked'},
+  {re:/(p[a@4]ssw[o0]rd|qwerty|admin|welcome|letmein|abc123|iloveyou|monkey)/i,
+                              msg:'contains a very common word — swapping letters for digits does not help'},
+  {re:/(19|20)\d{2}\W*$/,     msg:'ending in a year is a predictable pattern'},
+  {re:/^(.)\1+$/,             msg:'a single repeated character'},
+  {re:/^(012|123|234|345|456|567|678|789|890|abc|qwe|asd|zxc)/i,
+                              msg:'starts with a keyboard or counting sequence'}
+];
+
+function scorePassword(pw){
+  if(!pw) return {pct:0, label:'', colour:'var(--slate)', tip:''};
+  let score = 0;
+  score += Math.min(pw.length, 16) * 4;              // length dominates
+  if(pw.length >= 12) score += 12;
+  if(/[a-z]/.test(pw) && /[A-Z]/.test(pw)) score += 10;
+  if(/\d/.test(pw)) score += 8;
+  if(/[^A-Za-z0-9]/.test(pw)) score += 12;
+  if(new Set(pw).size >= pw.length * 0.7) score += 8; // little repetition
+
+  const hit = COMMON_PATTERNS.find(p => p.re.test(pw));
+  if(hit) score = Math.min(score, 35);
+
+  const pct = Math.max(6, Math.min(100, score));
+  let label, colour;
+  if(pct < 35){ label = 'Weak'; colour = 'var(--danger)'; }
+  else if(pct < 65){ label = 'Fair'; colour = 'var(--ochre)'; }
+  else if(pct < 85){ label = 'Good'; colour = 'var(--teal)'; }
+  else { label = 'Strong'; colour = 'var(--safe)'; }
+
+  let tip = hit ? hit.msg
+    : pw.length < 8 ? 'short passwords fall quickly — aim for 12+ characters'
+    : pct >= 85 ? 'good length and variety'
+    : 'add length, or mix in a symbol';
+  return {pct, label, colour, tip};
+}
+
+(function wirePasswordMeter(){
+  const input = document.getElementById('signupPassword');
+  const fill = document.getElementById('pwFill');
+  const note = document.getElementById('pwNote');
+  if(!input) return;
+  input.addEventListener('input', () => {
+    const r = scorePassword(input.value);
+    fill.style.width = r.pct + '%';
+    fill.style.background = r.colour;
+    note.textContent = r.label ? `${r.label} — ${r.tip}` : '';
+    note.style.color = r.label ? r.colour : 'var(--slate)';
+  });
+})();
+
+/* ============ CERTIFICATE ============ */
+/* Rendered as a self-contained HTML document opened in a new window and sent
+   straight to the browser's print dialog, where the user can pick "Save as
+   PDF". This avoids loading a PDF library from a CDN, which would fail in
+   offline or sandboxed previews and add a large dependency for one feature. */
+const CERT_THRESHOLD = 75;
+
+function buildCertificateHtml(name, pct, dateStr, catRows){
+  const rows = catRows.map(([cat, p]) =>
+    `<tr><td>${cat}</td><td style="text-align:right;font-weight:700;">${p}%</td></tr>`).join('');
+  return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Certificate — ${name}</title>
+<style>
+  @page{size:A4 landscape; margin:0;}
+  *{box-sizing:border-box;}
+  body{margin:0; font-family:Georgia,'Times New Roman',serif; background:#fff; color:#0A1524;}
+  .sheet{width:297mm; height:210mm; padding:16mm; display:flex;}
+  .frame{flex:1; border:3px solid #0E7490; padding:10mm 14mm; display:flex; flex-direction:column; position:relative;}
+  .frame::after{content:""; position:absolute; inset:5px; border:1px solid #7CC9DA; pointer-events:none;}
+  .top{display:flex; align-items:center; gap:10px; justify-content:center; margin-bottom:2mm;}
+  .eyebrow{font-family:Arial,Helvetica,sans-serif; letter-spacing:.28em; text-transform:uppercase; font-size:10px; color:#0E7490;}
+  h1{font-size:34px; margin:4mm 0 1mm; text-align:center; letter-spacing:.02em;}
+  .sub{text-align:center; font-size:12px; color:#4A5A70; font-style:italic;}
+  .name{text-align:center; font-size:38px; margin:7mm 0 2mm; color:#0E7490; border-bottom:1.5px solid #CBD9E4; padding-bottom:4mm;}
+  .body-text{text-align:center; font-size:13px; line-height:1.75; margin:5mm auto 0; max-width:175mm;}
+  .score{font-size:44px; font-weight:700; color:#0E7490; text-align:center; margin:3mm 0 1mm;}
+  .grid{display:flex; gap:14mm; margin-top:auto; align-items:flex-end;}
+  table{border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:10.5px; min-width:88mm;}
+  td{padding:2.4mm 3mm; border-bottom:1px solid #E2EAF0;}
+  .sig{flex:1; text-align:right; font-size:10.5px; color:#4A5A70; font-family:Arial,Helvetica,sans-serif;}
+  .sig-line{border-top:1px solid #0A1524; width:62mm; margin:0 0 2mm auto;}
+  @media print{ body{-webkit-print-color-adjust:exact; print-color-adjust:exact;} }
+</style></head><body>
+<div class="sheet"><div class="frame">
+  <div class="top">
+    <svg width="34" height="34" viewBox="0 0 64 64">
+      <path d="M32 4 L56 13 V31 C56 45 45 55.5 32 60 C19 55.5 8 45 8 31 V13 Z" fill="#0E7490"/>
+      <path d="M32 10 L50.5 17 V31 C50.5 42 42 50.6 32 54.4 C22 50.6 13.5 42 13.5 31 V17 Z" fill="#0A1524"/>
+      <path d="M24 33 L29.8 39 L41 27" fill="none" stroke="#67E8F9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span class="eyebrow">Cyber Assessment Portal</span>
+  </div>
+  <h1>Certificate of Achievement</h1>
+  <div class="sub">Cyber Security Awareness Assessment</div>
+  <div class="name">${name}</div>
+  <div class="body-text">has successfully completed the Cyber Security Awareness Assessment,
+  demonstrating a sound working knowledge of phishing, authentication, malware,
+  safe browsing and network security.</div>
+  <div class="score">${pct}%</div>
+  <div class="grid">
+    <table>${rows}</table>
+    <div class="sig">
+      <div class="sig-line"></div>
+      Course Instructor<br><span style="color:#8494A6;">Issued ${dateStr}</span>
+    </div>
+  </div>
+</div></div>
+${'<' + 'script>'}window.onload = function(){ setTimeout(function(){ window.print(); }, 350); };${'<' + '/script>'}
+</body></html>`;
+}
+
+function downloadCertificate(pct){
+  const catRows = Object.entries(catStats)
+    .map(([cat, st]) => [cat, Math.round((st.correct / st.total) * 100)])
+    .sort((a,b) => b[1] - a[1]);
+  const dateStr = new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'});
+  const html = buildCertificateHtml(currentUser.name, pct, dateStr, catRows);
+  const w = window.open('', '_blank');
+  if(!w){ alert('Please allow pop-ups for this page to download your certificate.'); return; }
+  w.document.write(html);
+  w.document.close();
+}
+
+/* ============ ACHIEVEMENT BADGES ============ */
+/* Each badge is a pure predicate over the student's attempt history, so the
+   list can be recomputed from scratch on every dashboard render and never
+   needs its own stored state. */
+const BADGES = [
+  {id:'first', icon:'\u25B6', name:'First Steps', desc:'Completed your first assessment',
+   earned: h => h.length >= 1},
+  {id:'five', icon:'\u2726', name:'Committed', desc:'Completed five assessments',
+   earned: h => h.length >= 5},
+  {id:'strong', icon:'\u25C6', name:'Strong Result', desc:'Scored 75% or higher',
+   earned: h => h.some(r => r.pct >= 75)},
+  {id:'perfect', icon:'\u2605', name:'Flawless', desc:'Scored 100% on an assessment',
+   earned: h => h.some(r => r.pct === 100)},
+  {id:'allround', icon:'\u2b1f', name:'Well Rounded', desc:'Reached 75%+ in every category',
+   earned: h => {
+     const best = {};
+     h.forEach(r => Object.entries(r.cats || {}).forEach(([c,p]) => { best[c] = Math.max(best[c] || 0, p); }));
+     const cats = Object.keys(best);
+     return cats.length >= 5 && cats.every(c => best[c] >= 75);
+   }},
+  {id:'improver', icon:'\u2197', name:'On the Rise', desc:'Improved on a previous score',
+   earned: h => {
+     const chron = h.slice().sort((a,b) => a.ts - b.ts);
+     return chron.some((r,i) => i > 0 && r.pct > chron[i-1].pct);
+   }}
+];
+
+function buildBadgeGrid(history){
+  return '<div class="badge-grid">' + BADGES.map(b => {
+    const got = b.earned(history);
+    return `<div class="badge${got ? ' earned' : ''}" title="${b.desc}">`
+         + `<div class="badge-icon">${b.icon}</div>`
+         + `<div class="badge-name">${b.name}</div>`
+         + `<div class="badge-desc">${b.desc}</div></div>`;
+  }).join('') + '</div>';
+}
+
+const QUESTIONS_PER_CATEGORY = 3;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+/* focusCat = null builds the full 15-question assessment across every
+   category; passing a category name builds a focused practice set drawn only
+   from that category, for students drilling a weak area. */
+function buildAttempt(focusCat){
+  const byCat = {};
+  questions.forEach(q => { (byCat[q.cat] = byCat[q.cat] || []).push(q); });
+  let picked = [];
+  if(focusCat && byCat[focusCat]){
+    picked = shuffle(byCat[focusCat]);
+  } else {
+    Object.values(byCat).forEach(list => { picked = picked.concat(shuffle(list).slice(0, QUESTIONS_PER_CATEGORY)); });
+  }
+  picked = picked.map(q => {
+    const order = shuffle(q.options.map((_, i) => i));
+    return { cat:q.cat, text:q.text, explain:q.explain, options:order.map(i => q.options[i]), correct:order.indexOf(q.correct) };
+  });
+  return shuffle(picked);
+}
+
+/* ============ SHARED PERSISTENT STORAGE ============ */
+/* Uses Claude's window.storage when this runs as a Claude Artifact. If this
+   file is opened outside Claude (double-clicked locally, hosted on a normal
+   web server, etc.) window.storage doesn't exist — in that case we fall back
+   to the browser's own localStorage so accounts/results still persist on
+   that device instead of silently disappearing (which was why the admin
+   panel looked empty even though students had signed up). */
+function hasNativeStorage(){
+  return typeof window.storage !== 'undefined' && window.storage && typeof window.storage.get === 'function';
+}
+/* Some contexts block localStorage entirely — a sandboxed preview iframe
+   without allow-same-origin, or a browser with site data disabled. Touching it
+   there throws a SecurityError, which used to break signup. Probe once, and
+   fall back to an in-memory store so the portal still runs (data lasts for the
+   session only, which we surface to the user rather than failing silently). */
+let storageBlocked = false;
+const memoryStore = {};
+(function probeLocalStorage(){
+  try{
+    const k = '__probe__';
+    window.localStorage.setItem(k, '1');
+    window.localStorage.removeItem(k);
+  }catch(e){
+    storageBlocked = true;
+  }
+})();
+
+const localFallback = {
+  async get(key, shared){
+    const k = (shared ? 'shared:' : 'personal:') + key;
+    if(storageBlocked){
+      return memoryStore[k] === undefined ? null : { key, value: memoryStore[k], shared: !!shared };
+    }
+    const raw = localStorage.getItem(k);
+    if(raw === null) return null;
+    return { key, value: raw, shared: !!shared };
+  },
+  async set(key, value, shared){
+    const k = (shared ? 'shared:' : 'personal:') + key;
+    if(storageBlocked){ memoryStore[k] = value; }
+    else { localStorage.setItem(k, value); }
+    return { key, value, shared: !!shared };
+  },
+  async delete(key, shared){
+    const k = (shared ? 'shared:' : 'personal:') + key;
+    if(storageBlocked){ delete memoryStore[k]; }
+    else { localStorage.removeItem(k); }
+    return { key, deleted:true, shared: !!shared };
+  }
+};
+async function storeGet(key, shared){
+  const backend = hasNativeStorage() ? window.storage : localFallback;
+  try{ return await backend.get(key, shared); } catch(e){ return null; }
+}
+async function storeSet(key, value, shared){
+  const backend = hasNativeStorage() ? window.storage : localFallback;
+  try{ return await backend.set(key, value, shared); } catch(e){ console.error('storage set failed', e); return null; }
+}
+async function storeDelete(key, shared){
+  const backend = hasNativeStorage() ? window.storage : localFallback;
+  try{ return await backend.delete(key, shared); } catch(e){ return null; }
+}
+
+/* If storage is unavailable, say so up front — a student would otherwise sign
+   up, take an assessment, and quietly lose it all on refresh. */
+if(storageBlocked){
+  const note = document.getElementById('authNote');
+  if(note){
+    note.innerHTML = '<strong style="color:var(--ochre);">Preview mode:</strong> this browser context blocks saved data, '
+      + 'so accounts and results last only until you refresh. Download the file and open it directly for full functionality.';
+  }
+}
+
+function simpleHash(str){ let h = 5381; for(let i=0;i<str.length;i++){ h = ((h<<5)+h)+str.charCodeAt(i); h|=0; } return 'h'+Math.abs(h).toString(36); }
+
+async function getAccounts(){
+  const r = await storeGet('accounts', true);
+  return r ? JSON.parse(r.value) : {};
+}
+async function saveAccounts(obj){
+  await storeSet('accounts', JSON.stringify(obj), true);
+}
+async function getAllResults(){
+  const r = await storeGet('results', true);
+  return r ? JSON.parse(r.value) : {};
+}
+async function saveAllResults(obj){
+  await storeSet('results', JSON.stringify(obj), true);
+}
+async function getSession(){
+  const r = await storeGet('session', false);
+  return r ? JSON.parse(r.value) : null;
+}
+async function setSession(username){
+  await storeSet('session', JSON.stringify({username}), false);
+}
+async function clearSession(){
+  await storeDelete('session', false);
+}
+
+let currentUser = null;  // {username, name}
+let isAdmin = false;
+
+const authScreen = document.getElementById('authScreen');
+const dashboardScreen = document.getElementById('dashboardScreen');
+const adminScreen = document.getElementById('adminScreen');
+const quizWrap = document.getElementById('quizWrap');
+const resultsWrap = document.getElementById('resultsWrap');
+const navUser = document.getElementById('navUser');
+const navWho = document.getElementById('navWho');
+const roleBadge = document.getElementById('roleBadge');
+
+/* ============ AUTH TABS ============ */
+const tabLogin = document.getElementById('tabLogin');
+const tabSignup = document.getElementById('tabSignup');
+const tabAdmin = document.getElementById('tabAdmin');
+const loginForm = document.getElementById('loginForm');
+const signupForm = document.getElementById('signupForm');
+const adminForm = document.getElementById('adminForm');
+const authError = document.getElementById('authError');
+
+function showError(msg){ authError.textContent = msg; authError.classList.add('show'); }
+function clearError(){ authError.classList.remove('show'); authError.textContent=''; }
+function setTab(which){
+  [tabLogin, tabSignup, tabAdmin].forEach(t => t.classList.remove('active'));
+  [loginForm, signupForm, adminForm].forEach(f => f.classList.add('hidden'));
+  clearError();
+  /* Focus the first field of whichever panel just opened so the user can start
+     typing (and then press Enter) without reaching for the mouse at all. */
+  let firstField = null;
+  if(which === 'login'){ tabLogin.classList.add('active'); loginForm.classList.remove('hidden'); firstField = 'loginUsername'; }
+  if(which === 'signup'){ tabSignup.classList.add('active'); signupForm.classList.remove('hidden'); firstField = 'signupName'; }
+  if(which === 'admin'){ tabAdmin.classList.add('active'); adminForm.classList.remove('hidden'); firstField = 'adminPassword'; }
+  if(firstField) document.getElementById(firstField).focus();
+}
+tabLogin.addEventListener('click', () => setTab('login'));
+tabSignup.addEventListener('click', () => setTab('signup'));
+tabAdmin.addEventListener('click', () => setTab('admin'));
+
+/* ============ ENTER-KEY SUBMIT ============ */
+/* Each auth panel behaves like a real form: pressing Enter in any of its
+   fields triggers that panel's primary button, so the mouse is optional.
+   The click handlers already guard against double submission via
+   btn.disabled, so a held-down Enter key cannot fire twice. */
+function wireEnterSubmit(fieldIds, buttonId){
+  const btn = document.getElementById(buttonId);
+  fieldIds.forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      /* Ignore Enter while an IME composition is in progress, and ignore
+         modified Enter (Shift/Ctrl/Alt) so shortcuts still behave normally. */
+      if(e.key !== 'Enter' || e.isComposing || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey) return;
+      e.preventDefault();
+      if(btn.disabled) return;
+      btn.click();
+    });
+  });
+}
+wireEnterSubmit(['loginUsername','loginPassword'], 'loginBtn');
+wireEnterSubmit(['signupName','signupUsername','signupPassword'], 'signupBtn');
+wireEnterSubmit(['adminPassword'], 'adminBtn');
+
+document.getElementById('signupBtn').addEventListener('click', async () => {
+  clearError();
+  const btn = document.getElementById('signupBtn'); btn.disabled = true; btn.textContent = 'Creating…';
+  const name = document.getElementById('signupName').value.trim();
+  const username = document.getElementById('signupUsername').value.trim().toLowerCase();
+  const password = document.getElementById('signupPassword').value;
+
+  if(!name){ showError('Please enter your full name.'); btn.disabled=false; btn.textContent='Create Account'; return; }
+  if(!/^[a-z0-9_]{3,20}$/.test(username)){ showError('Username must be 3-20 characters: letters, numbers, underscore only.'); btn.disabled=false; btn.textContent='Create Account'; return; }
+  if(password.length < 4){ showError('Password must be at least 4 characters.'); btn.disabled=false; btn.textContent='Create Account'; return; }
+
+  const accounts = await getAccounts();
+  if(accounts[username]){ showError('That username is already taken. Try logging in instead.'); btn.disabled=false; btn.textContent='Create Account'; return; }
+
+  accounts[username] = { name, passwordHash: simpleHash(password), createdAt: Date.now() };
+  await saveAccounts(accounts);
+  await setSession(username);
+  currentUser = { username, name };
+  btn.disabled=false; btn.textContent='Create Account';
+  enterStudentPortal();
+});
+
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  clearError();
+  const btn = document.getElementById('loginBtn'); btn.disabled = true; btn.textContent = 'Checking…';
+  const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+  const accounts = await getAccounts();
+  const record = accounts[username];
+  btn.disabled=false; btn.textContent='Log In';
+  if(!record || record.passwordHash !== simpleHash(password)){ showError('Incorrect username or password.'); return; }
+  await setSession(username);
+  currentUser = { username, name: record.name };
+  enterStudentPortal();
+});
+
+document.getElementById('adminBtn').addEventListener('click', async () => {
+  clearError();
+  const password = document.getElementById('adminPassword').value;
+  if(password !== ADMIN_PASSWORD){ showError('Incorrect admin access key.'); return; }
+  isAdmin = true;
+  await setSession('__admin__');
+  enterAdminPortal();
+});
+
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+  stopTimer();
+  await clearSession();
+  currentUser = null; isAdmin = false;
+  navUser.classList.add('hidden'); roleBadge.classList.add('hidden');
+  dashboardScreen.classList.add('hidden'); adminScreen.classList.add('hidden');
+  simScreen.classList.add('hidden'); glossaryScreen.classList.add('hidden');
+  quizWrap.style.display = 'none'; resultsWrap.style.display = 'none';
+  authScreen.classList.remove('hidden');
+  /* Clear every credential field on logout, including the admin key — leaving
+     it populated meant anyone using the device after an admin logged out
+     could re-enter the admin panel with a single click, without ever
+     knowing the key. Also reset back to the Login tab. */
+  document.getElementById('loginUsername').value=''; document.getElementById('loginPassword').value='';
+  document.getElementById('signupName').value=''; document.getElementById('signupUsername').value=''; document.getElementById('signupPassword').value='';
+  document.getElementById('adminPassword').value='';
+  setTab('login');
+});
+
+(async function tryRestoreSession(){
+  const session = await getSession();
+  if(!session) return;
+  if(session.username === '__admin__'){ isAdmin = true; enterAdminPortal(); return; }
+  const accounts = await getAccounts();
+  if(accounts[session.username]){
+    currentUser = { username: session.username, name: accounts[session.username].name };
+    enterStudentPortal();
+  }
+})();
+
+function enterStudentPortal(){
+  authScreen.classList.add('hidden');
+  navUser.classList.remove('hidden'); roleBadge.classList.add('hidden');
+  navWho.textContent = currentUser.name;
+  dashboardScreen.classList.remove('hidden');
+  renderDashboard();
+}
+function enterAdminPortal(){
+  authScreen.classList.add('hidden');
+  navUser.classList.remove('hidden'); roleBadge.classList.remove('hidden');
+  navWho.textContent = 'Admin';
+  adminScreen.classList.remove('hidden');
+  renderAdmin();
+}
+
+/* ============ DASHBOARD SIDE PANEL ============ */
+/* Table-driven so adding a fourth tab later means one extra row, not another
+   branch in every toggle. */
+const SIDE_TABS = [
+  {key:'history', tab:document.getElementById('sideTabHistory'), pane:document.getElementById('sidePaneHistory')},
+  {key:'learn',   tab:document.getElementById('sideTabLearn'),   pane:document.getElementById('sidePaneLearn')},
+  {key:'badges',  tab:document.getElementById('sideTabBadges'),  pane:document.getElementById('sidePaneBadges')}
+];
+function setSideTab(which){
+  SIDE_TABS.forEach(t => {
+    const on = t.key === which;
+    t.tab.classList.toggle('active', on);
+    t.tab.setAttribute('aria-selected', String(on));
+    t.pane.classList.toggle('hidden', !on);
+  });
+}
+SIDE_TABS.forEach(t => t.tab.addEventListener('click', () => setSideTab(t.key)));
+
+/* ============ STUDENT DASHBOARD ============ */
+async function renderDashboard(){
+  document.getElementById('dashName').textContent = currentUser.name.split(' ')[0];
+  document.getElementById('historyList').innerHTML = '<div class="loading-text">Loading your history…</div>';
+  const allResults = await getAllResults();
+  const mine = (allResults[currentUser.username] || []).slice().sort((a,b) => b.ts - a.ts);
+
+  document.getElementById('statAttempts').textContent = mine.length;
+  if(mine.length){
+    document.getElementById('statBest').textContent = Math.max(...mine.map(r => r.pct)) + '%';
+    document.getElementById('statAvg').textContent = Math.round(mine.reduce((s,r) => s + r.pct, 0) / mine.length) + '%';
+  } else {
+    document.getElementById('statBest').textContent = '—';
+    document.getElementById('statAvg').textContent = '—';
+  }
+
+  /* Populate the Keep Learning grid. Once the student has at least one
+     attempt we average each category across all attempts and flag the channels
+     covering their weakest area, so the panel gets more useful over time. */
+  let weakestCat = null;
+  if(mine.length){
+    const totals = {};
+    mine.forEach(r => {
+      Object.entries(r.cats || {}).forEach(([cat, p]) => {
+        if(!totals[cat]) totals[cat] = {sum:0, n:0};
+        totals[cat].sum += p; totals[cat].n++;
+      });
+    });
+    const ranked = Object.entries(totals)
+      .map(([cat, t]) => [cat, t.sum / t.n])
+      .sort((a,b) => a[1] - b[1]);
+    /* Only nudge them somewhere if there is a genuine weak spot — flagging a
+       "weakest" area at 95% would be misleading. */
+    if(ranked.length && ranked[0][1] < 75) weakestCat = ranked[0][0];
+  }
+  document.getElementById('dashResources').innerHTML = buildResourceGrid(weakestCat);
+
+  renderTrend(mine);
+
+  document.getElementById('dashBadges').innerHTML = buildBadgeGrid(mine);
+  const earnedCount = BADGES.filter(b => b.earned(mine)).length;
+  document.getElementById('badgeLede').textContent =
+    `${earnedCount} of ${BADGES.length} unlocked. Dimmed badges are still up for grabs.`;
+
+  /* Progress by area in the main column: average of every attempt per category. */
+  const progEl = document.getElementById('dashProgress');
+  const progLede = document.getElementById('progressLede');
+  if(!mine.length){
+    progEl.innerHTML = '';
+    progLede.textContent = 'Once you complete an assessment, your strengths and weak spots across the five categories appear here.';
+  } else {
+    const totals2 = {};
+    mine.forEach(r => {
+      Object.entries(r.cats || {}).forEach(([cat, p]) => {
+        if(!totals2[cat]) totals2[cat] = {sum:0, n:0};
+        totals2[cat].sum += p; totals2[cat].n++;
+      });
+    });
+    const rows = Object.entries(totals2)
+      .map(([cat, t]) => [cat, Math.round(t.sum / t.n)])
+      .sort((a,b) => a[1] - b[1]);
+    progLede.textContent = `Averaged across your ${mine.length} attempt${mine.length > 1 ? 's' : ''}, weakest area first.`;
+    progEl.innerHTML = rows.map(([cat, p]) => {
+      const color = p >= 75 ? 'var(--safe)' : p >= 45 ? 'var(--ochre)' : 'var(--danger)';
+      /* Each area gets its own drill button so a weak category can be practised
+         on its own instead of only inside a full 15-question assessment. */
+      return `<div class="prog-row"><div class="prog-name">${cat}</div><div class="prog-pct" style="color:${color};">${p}%</div>`
+           + `<div class="prog-track"><div class="prog-fill" style="width:${p}%;background:${color};"></div></div>`
+           + `<button class="prog-practice" data-practice-cat="${cat}">Practise this area →</button></div>`;
+    }).join('');
+  }
+  document.getElementById('learnLede').textContent = weakestCat
+    ? `Your weakest area so far is ${weakestCat} — the highlighted channels cover it directly.`
+    : 'Free, well-established channels covering everything this assessment tests. Worth a watch before your next attempt.';
+
+  const listEl = document.getElementById('historyList');
+  if(!mine.length){ listEl.innerHTML = '<div class="empty-state">No assessments yet — take your first one above.</div>'; return; }
+  listEl.innerHTML = '';
+  mine.forEach(r => {
+    const tier = r.pct >= 75 ? 'Strong' : r.pct >= 45 ? 'Developing' : 'At Risk';
+    const color = r.pct >= 75 ? 'var(--safe)' : r.pct >= 45 ? 'var(--ochre)' : 'var(--danger)';
+    const dateStr = new Date(r.ts).toLocaleDateString(undefined, {year:'numeric', month:'short', day:'numeric'});
+    const row = document.createElement('div');
+    row.className = 'history-row';
+    row.innerHTML = `<div class="h-date">${dateStr}</div><div class="h-pct" style="color:${color};">${r.pct}%</div><div class="h-tier" style="color:${color};">${tier}</div>`;
+    listEl.appendChild(row);
+  });
+}
+
+/* ============ ADMIN DASHBOARD ============ */
+let adminCache = { accounts:{}, results:{} };
+
+async function renderAdmin(){
+  document.getElementById('adminList').innerHTML = '<div class="loading-text">Loading student data…</div>';
+  const accounts = await getAccounts();
+  const results = await getAllResults();
+  adminCache = { accounts, results };
+
+  const usernames = Object.keys(accounts);
+  const allAttempts = usernames.flatMap(u => results[u] || []);
+  document.getElementById('adStatStudents').textContent = usernames.length;
+  document.getElementById('adStatAttempts').textContent = allAttempts.length;
+  document.getElementById('adStatAvg').textContent = allAttempts.length
+    ? Math.round(allAttempts.reduce((s,r) => s + r.pct, 0) / allAttempts.length) + '%' : '—';
+
+  const listEl = document.getElementById('adminList');
+  if(!usernames.length){ listEl.innerHTML = '<div class="empty-state">No students registered yet.</div>'; return; }
+  listEl.innerHTML = '';
+
+  usernames.sort((a,b) => accounts[a].name.localeCompare(accounts[b].name)).forEach(username => {
+    const acc = accounts[username];
+    const mine = (results[username] || []).slice().sort((a,b) => b.ts - a.ts);
+    const attempts = mine.length;
+    const best = attempts ? Math.max(...mine.map(r => r.pct)) : null;
+    const avg = attempts ? Math.round(mine.reduce((s,r) => s + r.pct, 0) / attempts) : null;
+    const lastDate = attempts ? new Date(mine[0].ts).toLocaleDateString(undefined, {month:'short', day:'numeric'}) : '—';
+    const statusColor = !attempts ? 'var(--slate)' : avg >= 75 ? 'var(--safe)' : avg >= 45 ? 'var(--ochre)' : 'var(--danger)';
+    const statusText = !attempts ? 'No attempts' : avg >= 75 ? 'Strong' : avg >= 45 ? 'Developing' : 'At Risk';
+
+    const row = document.createElement('div');
+    row.className = 'admin-row';
+    row.innerHTML = `
+      <span><strong>${acc.name}</strong><br><span style="color:var(--slate);font-size:11px;">@${username}</span></span>
+      <span>${lastDate}</span>
+      <span>${attempts}</span>
+      <span>${best !== null ? best+'%' : '—'}</span>
+      <span>${avg !== null ? avg+'%' : '—'}</span>
+      <span style="color:${statusColor};">${statusText}</span>
+    `;
+    const detail = document.createElement('div');
+    detail.className = 'admin-detail';
+    if(!attempts){
+      detail.innerHTML = '<div class="empty-state">This student has not taken an assessment yet.</div>';
+    } else {
+      detail.innerHTML = mine.map(r => {
+        const d = new Date(r.ts).toLocaleString(undefined, {year:'numeric', month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'});
+        const catStr = Object.entries(r.cats || {}).map(([c,p]) => `${c}: ${p}%`).join(' · ');
+        /* Older records predate the mode field, so treat a missing mode as a
+           full assessment rather than showing "undefined". */
+        const modeTag = r.mode === 'practice'
+          ? `<span class="mode-tag practice">Practice · ${r.focus || ''}</span>`
+          : '<span class="mode-tag">Full</span>';
+        return `<div class="ad-row"><span>${d} ${modeTag}</span><span>${r.pct}% (${r.score}/${r.total})</span></div><div class="ad-row" style="border-bottom:1px solid #1A2C49; font-size:11px; color:var(--slate);"><span colspan="2">${catStr}</span></div>`;
+      }).join('');
+    }
+
+    /* Admin housekeeping: clear a student's attempts, or remove the account
+       entirely. Both are destructive, so both confirm first. */
+    const actions = document.createElement('div');
+    actions.className = 'admin-actions';
+    actions.innerHTML = `
+      <button class="mini-btn" data-reset="${username}">Reset attempts</button>
+      <button class="mini-btn danger" data-delete="${username}">Delete student</button>`;
+    detail.appendChild(actions);
+
+    row.addEventListener('click', () => detail.classList.toggle('show'));
+    listEl.appendChild(row);
+    listEl.appendChild(detail);
+  });
+}
+
+/* Delegated so the buttons keep working after every renderAdmin() repaint. */
+document.getElementById('adminList').addEventListener('click', async e => {
+  const resetUser = e.target.getAttribute('data-reset');
+  const delUser = e.target.getAttribute('data-delete');
+  if(!resetUser && !delUser) return;
+  e.stopPropagation();   // don't also toggle the detail panel
+
+  if(resetUser){
+    if(!confirm(`Clear all assessment attempts for "${resetUser}"? The account stays, the history is erased. This cannot be undone.`)) return;
+    const results = await getAllResults();
+    delete results[resetUser];
+    await saveAllResults(results);
+  } else {
+    if(!confirm(`Permanently delete the account "${delUser}" and all of its results? This cannot be undone.`)) return;
+    const accounts = await getAccounts();
+    const results = await getAllResults();
+    delete accounts[delUser];
+    delete results[delUser];
+    await saveAccounts(accounts);
+    await saveAllResults(results);
+  }
+  renderAdmin();
+});
+
+document.getElementById('exportBtn').addEventListener('click', async () => {
+  /* FIX 4: read straight from storage rather than trusting adminCache, which is
+     only populated once renderAdmin() has resolved. This was the other way the
+     export could come out empty. */
+  const accounts = Object.keys(adminCache.accounts).length ? adminCache.accounts : await getAccounts();
+  const results  = Object.keys(adminCache.results).length  ? adminCache.results  : await getAllResults();
+  const rows = [['Name','Username','Date','Mode','Focus Area','Score %','Correct','Total','Category Breakdown']];
+  Object.keys(accounts).forEach(username => {
+    const mine = results[username] || [];
+    mine.forEach(r => {
+      const catStr = Object.entries(r.cats || {}).map(([c,p]) => `${c}: ${p}%`).join(' | ');
+      const dateStr = new Date(r.ts).toISOString();
+      rows.push([accounts[username].name, username, dateStr,
+                 r.mode === 'practice' ? 'Practice' : 'Full',
+                 r.focus || '', r.pct, r.score, r.total, catStr]);
+    });
+  });
+  /* FIX 1: rows were joined with the two-character sequence backslash-n instead
+     of a real newline, so every record landed on one giant line and spreadsheet
+     apps showed an apparently empty/broken file. Use a real CRLF line break. */
+  const csv = rows.map(row => row.map(cell => `"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+
+  /* FIX 2: if the admin clicked Export before the dashboard finished loading,
+     adminCache was still empty and a header-only file was produced silently.
+     Tell the admin instead of handing them a blank report. */
+  if(rows.length === 1){
+    alert('No completed assessments to export yet. Students must finish at least one assessment before the report contains data.');
+    return;
+  }
+
+  /* FIX 3: prepend a UTF-8 BOM so Excel opens the file in UTF-8 and does not
+     mangle names or the bullet characters used in the category breakdown. */
+  const blob = new Blob(['\uFEFF' + csv], {type:'text/csv;charset=utf-8;'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const stamp = new Date().toISOString().slice(0,10);
+  a.href = url; a.download = `cyber_assessment_report_${stamp}.csv`;
+  a.style.display = 'none';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+/* ============ QUIZ (no immediate feedback) ============ */
+let activeQuestions = [];
+let current = 0;
+let score = 0;
+let answered = [];
+let catStats = {};
+
+let attemptMode = null;   // null = full assessment, otherwise the focus category
+
+function startAttempt(focusCat){
+  attemptMode = focusCat || null;
+  activeQuestions = buildAttempt(focusCat);
+  current = 0; score = 0;
+  answered = new Array(activeQuestions.length).fill(null);
+  catStats = {};
+  activeQuestions.forEach(q => { if(!catStats[q.cat]) catStats[q.cat] = {correct:0, total:0}; catStats[q.cat].total++; });
+  startTimer();
+}
+
+/* ============ PER-QUESTION TIMER ============ */
+/* Each question gets a fixed window. Running out auto-locks the answer the
+   student had highlighted (or records a miss) and advances, which keeps the
+   assessment honest without letting one hard question end the whole attempt. */
+const SECONDS_PER_QUESTION = 45;
+let timeLeft = SECONDS_PER_QUESTION;
+let timerId = null;
+
+/* One tick implementation, reused by every restart, so the countdown can never
+   end up with two intervals running at once (which would burn 2s per second). */
+function startTimer(){
+  stopTimer();
+  timeLeft = SECONDS_PER_QUESTION;
+  paintTimer();
+  timerId = setInterval(() => {
+    timeLeft--;
+    paintTimer();
+    if(timeLeft <= 0) handleTimeout();
+  }, 1000);
+}
+const resetQuestionTimer = startTimer;
+function stopTimer(){
+  if(timerId){ clearInterval(timerId); timerId = null; }
+}
+function paintTimer(){
+  const el = document.getElementById('timerText');
+  const ring = document.getElementById('timerRing');
+  if(!el) return;
+  el.textContent = timeLeft + 's';
+  const pctLeft = timeLeft / SECONDS_PER_QUESTION;
+  const colour = pctLeft > 0.5 ? 'var(--safe)' : pctLeft > 0.22 ? 'var(--ochre)' : 'var(--danger)';
+  el.style.color = colour;
+  if(ring){
+    ring.style.background = `conic-gradient(${colour} ${pctLeft*360}deg, #1A2C49 0deg)`;
+  }
+  el.classList.toggle('is-urgent', pctLeft <= 0.22);
+}
+function handleTimeout(){
+  stopTimer();
+  /* Commit whatever was selected; if nothing was, it simply counts as wrong. */
+  const q = activeQuestions[current];
+  const chosen = answered[current];
+  if(chosen !== null && chosen === q.correct){ score++; catStats[q.cat].correct++; }
+  current++;
+  if(current < activeQuestions.length){
+    renderQuestion();
+    resetQuestionTimer();
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    finishAttempt();
+  }
+}
+
+/* launchAttempt is the single entry point for both the full assessment and a
+   focused practice run, so the timer and screen state can never get out of
+   sync between the two paths. */
+function launchAttempt(focusCat){
+  resultsWrap.style.display = 'none';
+  dashboardScreen.classList.add('hidden');
+  simScreen.classList.add('hidden');
+  glossaryScreen.classList.add('hidden');
+  startAttempt(focusCat);
+  quizWrap.style.display = 'block';
+  renderQuestion();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+document.getElementById('startBtn').addEventListener('click', () => launchAttempt(null));
+document.getElementById('retakeBtn').addEventListener('click', () => launchAttempt(attemptMode));
+document.getElementById('printBtn').addEventListener('click', () => window.print());
+document.getElementById('dashboardBtn').addEventListener('click', () => {
+  stopTimer();
+  resultsWrap.style.display = 'none';
+  showSubScreen('dash');
+  renderDashboard();
+});
+
+/* Practice-mode launcher used by the per-category buttons on the dashboard. */
+document.addEventListener('click', e => {
+  const btn = e.target.closest('[data-practice-cat]');
+  if(!btn) return;
+  launchAttempt(btn.getAttribute('data-practice-cat'));
+});
+
+function renderQuestion(){
+  const q = activeQuestions[current];
+  document.getElementById('progressText').textContent = `QUESTION ${current+1} / ${activeQuestions.length}`;
+  document.getElementById('progressCat').textContent = q.cat.toUpperCase();
+  document.getElementById('progressFill').style.width = `${(current/activeQuestions.length)*100}%`;
+  document.getElementById('qCat').textContent = q.cat;
+  document.getElementById('qText').textContent = q.text;
+
+  const optsWrap = document.getElementById('qOptions');
+  optsWrap.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="letter">${letters[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectAnswer(i));
+    optsWrap.appendChild(btn);
+  });
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.className = 'next-btn';
+  nextBtn.disabled = true;
+  nextBtn.textContent = current === activeQuestions.length - 1 ? 'Finish & See Results →' : 'Next Question →';
+}
+
+function selectAnswer(i){
+  const q = activeQuestions[current];
+  answered[current] = i;
+  const opts = document.querySelectorAll('#qOptions .option');
+  opts.forEach(o => o.classList.remove('selected'));
+  opts[i].classList.add('selected');
+
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.classList.add('show');
+  nextBtn.disabled = false;
+  nextBtn.onclick = () => {
+    if(i === q.correct){ score++; catStats[q.cat].correct++; }
+    current++;
+    if(current < activeQuestions.length){ renderQuestion(); resetQuestionTimer(); }
+    else { document.getElementById('progressFill').style.width = '100%'; stopTimer(); finishAttempt(); }
+  };
+}
+
+async function finishAttempt(){
+  const pct = Math.round((score / activeQuestions.length) * 100);
+  const catSnapshot = {};
+  Object.entries(catStats).forEach(([cat, s]) => { catSnapshot[cat] = Math.round((s.correct/s.total)*100); });
+
+  const allResults = await getAllResults();
+  if(!allResults[currentUser.username]) allResults[currentUser.username] = [];
+  /* mode records which kind of run this was. Practice runs are stored too (so
+     progress still reflects them) but are labelled, and the admin CSV/stats
+     can distinguish a focused drill from a full assessment. */
+  allResults[currentUser.username].push({
+    ts: Date.now(), pct, score, total: activeQuestions.length, cats: catSnapshot,
+    mode: attemptMode ? 'practice' : 'full', focus: attemptMode || null
+  });
+  await saveAllResults(allResults);
+
+  quizWrap.style.display = 'none';
+  showResults(pct);
+}
+
+function showResults(pct){
+  resultsWrap.style.display = 'block';
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  document.getElementById('scoreBig').textContent = pct + '%';
+  document.getElementById('scoreSub').textContent = `${score} of ${activeQuestions.length} correct`
+    + (attemptMode ? ` · practice: ${attemptMode}` : '');
+
+  /* A certificate is only offered for a full assessment at or above the
+     threshold — issuing one for a single-category drill would devalue it. */
+  const certBtn = document.getElementById('certBtn');
+  const eligible = !attemptMode && pct >= CERT_THRESHOLD;
+  certBtn.classList.toggle('hidden', !eligible);
+  certBtn.onclick = eligible ? () => downloadCertificate(pct) : null;
+
+  let tier, stampText, stampClass;
+  if(pct >= 75){ tier='high'; stampText='CLEARED — STRONG'; stampClass='tier-high'; }
+  else if(pct >= 45){ tier='mid'; stampText='REVIEW RECOMMENDED'; stampClass='tier-mid'; }
+  else { tier='low'; stampText='HIGH RISK — ACT NOW'; stampClass='tier-low'; }
+  const stampEl = document.getElementById('stampEl');
+  stampEl.textContent = stampText; stampEl.className = 'stamp ' + stampClass;
+
+  const catWrap = document.getElementById('catBreakdown');
+  catWrap.innerHTML = '<h3 style="font-family:var(--font-display);font-size:14px;letter-spacing:0.05em;color:var(--slate);text-transform:uppercase;margin-bottom:18px;">Breakdown by Area</h3>';
+  Object.entries(catStats).forEach(([cat, s]) => {
+    const catPct = Math.round((s.correct / s.total) * 100);
+    const color = catPct >= 75 ? 'var(--safe)' : catPct >= 45 ? 'var(--ochre)' : 'var(--danger)';
+    const row = document.createElement('div');
+    row.className = 'cat-row';
+    row.innerHTML = `<div class="cat-name">${cat}</div><div class="cat-track"><div class="cat-fill" style="width:${catPct}%;background:${color};"></div></div><div class="cat-pct">${catPct}%</div>`;
+    catWrap.appendChild(row);
+  });
+
+  const reviewWrap = document.getElementById('reviewBlock');
+  reviewWrap.innerHTML = '<h3>Question Review</h3>';
+  const letters = ['A','B','C','D'];
+  activeQuestions.forEach((q, idx) => {
+    const chosen = answered[idx];
+    const isCorrect = chosen === q.correct;
+    const item = document.createElement('div');
+    item.className = 'review-item';
+    let optsHtml = '';
+    q.options.forEach((opt, i) => {
+      let cls = '';
+      let tag = '';
+      if(i === q.correct){ cls = 'is-correct'; tag = '<span class="ri-tag">✓ Correct answer</span>'; }
+      else if(i === chosen){ cls = 'is-chosen-wrong'; tag = '<span class="ri-tag">✗ Your answer</span>'; }
+      optsHtml += `<div class="ri-opt ${cls}">${letters[i]}. ${opt}${tag}</div>`;
+    });
+    item.innerHTML = `
+      <div class="ri-head">
+        <div><div class="ri-num">QUESTION ${idx+1} · ${q.cat}</div><div class="ri-q">${q.text}</div></div>
+        <div class="ri-verdict ${isCorrect ? 'correct' : 'wrong'}">${isCorrect ? 'Correct' : 'Incorrect'}</div>
+      </div>
+      ${optsHtml}
+      <div class="ri-explain">${q.explain}</div>
+    `;
+    reviewWrap.appendChild(item);
+  });
+
+  /* Reuses the shared RESOURCES list defined near the question bank. The
+     weakest category from this attempt drives the "Recommended for you" flag. */
+  const weakestCat = Object.entries(catStats)
+    .map(([cat, st]) => [cat, st.correct / st.total])
+    .sort((a,b) => a[1] - b[1])[0]?.[0] || null;
+  const resourceGrid = buildResourceGrid(weakestCat);
+
+  const msgCard = document.getElementById('msgCard');
+  if(tier === 'high'){
+    msgCard.innerHTML = `
+      <h3 style="color:var(--safe);">Well done — your instincts are sharp</h3>
+      <p>A ${pct}% score means you're already spotting most of the traps that catch everyday users off guard. That's a genuinely strong result — keep it up.</p>
+      <p>To stay sharp, consider going a level deeper:</p>
+      <ul class="strategy-list">
+        <li>Try a free hands-on platform like TryHackMe or PicoCTF to practice recognising real attacks in a safe environment.</li>
+        <li>Read up on one new threat category each month (e.g. supply-chain attacks, deepfake scams, SIM-swapping).</li>
+        <li>Share what you know — teaching a friend or family member one safe habit multiplies your impact.</li>
+      </ul>
+      <p style="margin-top:18px;">Keep the momentum going with these channels:</p>
+      ${resourceGrid}`;
+  } else if(tier === 'mid'){
+    msgCard.innerHTML = `
+      <h3 style="color:var(--ochre);">Solid foundation, a few gaps to close</h3>
+      <p>A ${pct}% score shows you understand the basics, but a few blind spots could still be exploited by a determined attacker. Here's where to focus:</p>
+      <ul class="strategy-list">
+        <li>Turn on Multi-Factor Authentication (MFA) on every account that offers it — email, banking, and social media first.</li>
+        <li>Start using a password manager and stop reusing passwords across sites.</li>
+        <li>Before clicking any link in an email or message, hover over it (or long-press on mobile) to check where it actually leads.</li>
+        <li>Keep your devices and apps updated — most malware exploits known, unpatched vulnerabilities.</li>
+        <li>Review the categories above where you scored lowest and revisit those topics specifically.</li>
+      </ul>
+      <p style="margin-top:18px;">These channels can help close the gaps:</p>
+      ${resourceGrid}`;
+  } else {
+    msgCard.innerHTML = `
+      <h3 style="color:var(--danger);">Let's build up your defences — start here</h3>
+      <p>A ${pct}% score means some fundamental habits are still missing, which puts you at real risk from common, everyday attacks. The good news: these are very learnable skills. These beginner-friendly channels are a great place to start:</p>
+      ${resourceGrid}
+      <p style="margin-top:18px;">A few immediate habits to adopt today:</p>
+      <ul class="strategy-list">
+        <li>Never click links or download attachments from unexpected emails or messages.</li>
+        <li>Use a unique, strong password for every important account, and turn on MFA wherever possible.</li>
+        <li>Keep your phone and computer software updated instead of dismissing update prompts.</li>
+      </ul>`;
+  }
+}
+</script>
+
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a2c8459c1916899e',t:'MTc4Njk2NTQ0MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
